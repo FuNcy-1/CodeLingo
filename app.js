@@ -1,6 +1,14 @@
 // Выбор темы
 let selectedTopic = null;
 let selectedDifficulty = null;
+const startButton = document.getElementById("start-btn");
+
+startButton.disabled = true;
+
+function updateStartButton() {
+    startButton.disabled =
+        !selectedTopic || !selectedDifficulty;
+}
 
 document.querySelectorAll(".topic-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -9,6 +17,7 @@ document.querySelectorAll(".topic-btn").forEach(function (btn) {
         });
         btn.classList.add("selected");
         selectedTopic = btn.dataset.topic;
+        updateStartButton();
     });
 });
 
@@ -20,6 +29,7 @@ document.querySelectorAll(".diff-btn").forEach(function (btn) {
         });
         btn.classList.add("selected");
         selectedDifficulty = btn.dataset.difficulty;
+        updateStartButton();
     });
 });
 

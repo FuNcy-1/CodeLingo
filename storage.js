@@ -35,7 +35,11 @@ function removeMistake(id) {
 }
 
 function getMistakes() {
-    return JSON.parse(localStorage.getItem("mistakes")) || [];
+    try {
+        return JSON.parse(localStorage.getItem("mistakes")) || [];
+    } catch {
+        return [];
+    }
 }
 
 function getStats() {
@@ -58,5 +62,18 @@ function getBest(topic) {
 }
 
 function clearProgress() {
-    localStorage.clear();
+    const keys = [
+        "xp",
+        "tests",
+        "correct",
+        "wrong",
+        "lastDifficulty",
+        "mistakes"
+    ];
+
+    keys.forEach(key => localStorage.removeItem(key));
+
+    Object.keys(localStorage)
+        .filter(key => key.startsWith("best_"))
+        .forEach(key => localStorage.removeItem(key));
 }
