@@ -20,19 +20,29 @@ const score = document.getElementById("score");
 const message = document.getElementById("message");
 const nextButton = document.getElementById("nextButton");
 
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+const progress = document.getElementById("quizProgress");
+const restartButton = document.getElementById("restartButton");
+const saveMessage = document.getElementById("saveMessage");
+
 const rewards = { easy: 10, medium: 20, hard: 30 };
 const reward = rewards[difficulty];
 const penalty = reward / 2;
 
+let currentIndex = 0;
 let xp = 0;
 let correct = 0;
 let wrong = 0;
 let answered = false;
 
-function showQuestion(index) {
+function showQuestion() {
+    const index = currentIndex;
     const item = testQuestions[index];
     answered = false;
     nextButton.disabled = true;
+    nextButton.textContent = index === testQuestions.length - 1
+        ? "Показать результат" : "Следующий вопрос";
     message.textContent = "";
     score.textContent = "XP: " + xp;
     questionNumber.textContent = "Вопрос " + (index + 1) + " из " + testQuestions.length;
@@ -86,14 +96,66 @@ function checkAnswer(item, answer) {
         message.textContent += " " + item.explanation;
     }
     score.textContent = "XP: " + xp;
+    progress.value = correct + wrong;
     nextButton.disabled = false;
 }
 
+function nextQuestion() {
+    if (!answered) {
+        return;
+    }
+
+    // Повторный клик не должен пропустить вопрос или повторно сохранить результат.
+    answered = false;
+    nextButton.disabled = true;
+    currentIndex++;
+
+    if (currentIndex < testQuestions.length) {
+        showQuestion();
+        buttons[0].focus();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    quiz.hidden = true;
+    result.hidden = false;
+    document.getElementById("finalScore").textContent = "За тест: " + xp + " XP";
+    document.getElementById("correctCount").textContent = "Правильных ответов: " + correct;
+    document.getElementById("wrongCount").textContent = "Неправильных ответов: " + wrong;
+
+    try {
+        saveResult(topic, difficulty, correct, wrong, xp);
+        saveMessage.textContent = "Результат сохранён.";
+    } catch (error) {
+        saveMessage.textContent = "Не удалось сохранить результат в браузере.";
+        console.error(error);
+    }
+    restartButton.focus();
+}
+
+function startQuiz() {
+    currentIndex = 0;
+    xp = 0;
+    correct = 0;
+    wrong = 0;
+    progress.max = testQuestions.length;
+    progress.value = 0;
+    result.hidden = true;
+    quiz.hidden = false;
+    saveMessage.textContent = "";
+    showQuestion();
+}
+
 if (testQuestions.length > 0) {
-    showQuestion(0);
+    nextButton.onclick = nextQuestion;
+    restartButton.onclick = startQuiz;
+    startQuiz();
 } else {
     question.textContent = "Вопросы не найдены";
     document.getElementById("answers").hidden = true;
     nextButton.hidden = true;
     score.hidden = true;
+    progress.hidden = true;
 }
