@@ -1,4 +1,61 @@
+/* База. Марьяна, переделывай под дизайн, но классы .selected и .hidden не удаляй */
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-}   
+    background: #f7f7f7;
+    text-align: center;
+}
+
+h1 {
+    color: #58cc02;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #777;
+}
+
+.block {
+    margin: 20px auto;
+}
+
+.btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: 2px solid #e5e5e5;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f0f0f0;
+}
+
+button.selected {
+    background: #58cc02;
+    color: #ffffff;
+    border-color: #46a302;
+}
+
+#start-btn {
+    background: #58cc02;
+    color: #ffffff;
+    border-color: #46a302;
+    font-weight: bold;
+}
+
+.main-actions {
+    margin-top: 30px;
+}
+
+.hidden {
+    display: none;
+}

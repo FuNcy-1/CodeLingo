@@ -7,8 +7,36 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="app"></div>
+    <div id="app">
+        <h1>CodeLingo</h1>
+        <p class="subtitle">Тренажёр HTML, CSS, JS и C++</p>
 
+        <div class="block">
+            <h2>Выбери тему</h2>
+            <div class="btn-row">
+                <button class="topic-btn" data-topic="html">HTML</button>
+                <button class="topic-btn" data-topic="css">CSS</button>
+                <button class="topic-btn" data-topic="js">JavaScript</button>
+                <button class="topic-btn" data-topic="cpp">C++</button>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2>Выбери сложность</h2>
+            <div class="btn-row">
+                <button class="diff-btn" data-difficulty="easy">Лёгкий</button>
+                <button class="diff-btn" data-difficulty="medium">Средний</button>
+                <button class="diff-btn" data-difficulty="hard">Сложный</button>
+            </div>
+        </div>
+
+        <div class="btn-row main-actions">
+            <button id="start-btn">Начать тест</button>
+            <button id="records-btn">Рекорды</button>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
