@@ -47,8 +47,29 @@ document.getElementById("clear-btn").addEventListener("click", function () {
     renderStats();
     renderTopics();
     renderAchievements();
+    renderHistory();
 });
+
+function renderHistory() {
+    var attempts = getAttempts();
+    var html = "";
+
+    if (attempts.length === 0) {
+        html = "<p class=\"history-empty\">Вы ещё не проходили викторины</p>";
+    } else {
+        attempts.forEach(function (a) {
+            var date = new Date(a.date).toLocaleString("ru-RU");
+            html += "<p class=\"history-item\"><b>" + date + "</b> — "
+                + a.topic.toUpperCase() + " (" + a.difficulty + "): "
+                + a.correct + " правильных, " + a.wrong + " ошибок, +"
+                + a.xp + " XP</p>";
+        });
+    }
+
+    document.getElementById("history-block").innerHTML = html;
+}
 
 renderStats();
 renderTopics();
 renderAchievements();
+renderHistory();

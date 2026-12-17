@@ -18,6 +18,8 @@ function saveResult(topic, difficulty, correct, wrong, xp) {
     if (xp > getNum(bestKey)) {
         localStorage.setItem(bestKey, String(xp));
     }
+
+    saveAttempt(topic, difficulty, correct, wrong, xp);
 }
 
 // Сохранение ошибочного вопроса по id
@@ -68,7 +70,8 @@ function clearProgress() {
         "correct",
         "wrong",
         "lastDifficulty",
-        "mistakes"
+        "mistakes",
+        "attempts"
     ];
 
     keys.forEach(key => localStorage.removeItem(key));
@@ -114,4 +117,29 @@ function getAchievements() {
 
 function getAllAchievements() {
     return ACHIEVEMENTS;
+}
+
+function saveAttempt(topic, difficulty, correct, wrong, xp) {
+    var attempts = getAttempts();
+    attempts.unshift({
+        date: new Date().toISOString(),
+        topic: topic,
+        difficulty: difficulty,
+        correct: correct,
+        wrong: wrong,
+        xp: xp
+    });
+    // Храним только 10 последних
+    if (attempts.length > 10) {
+        attempts = attempts.slice(0, 10);
+    }
+    localStorage.setItem("attempts", JSON.stringify(attempts));
+}
+
+function getAttempts() {
+    try {
+        return JSON.parse(localStorage.getItem("attempts")) || [];
+    } catch {
+        return [];
+    }
 }
