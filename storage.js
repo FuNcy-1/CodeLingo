@@ -71,7 +71,8 @@ function clearProgress() {
         "wrong",
         "lastDifficulty",
         "mistakes",
-        "attempts"
+        "attempts",
+        "weeklyGoal"
     ];
 
     keys.forEach(key => localStorage.removeItem(key));
@@ -142,4 +143,35 @@ function getAttempts() {
     } catch {
         return [];
     }
+}
+
+// недельная цель
+
+function saveWeeklyGoal(goal) {
+    localStorage.setItem("weeklyGoal", String(goal));
+}
+
+function getWeeklyGoal() {
+    return Number(localStorage.getItem("weeklyGoal")) || 5;
+}
+
+function getMondayOfCurrentWeek() {
+    var now = new Date();
+    var day = now.getDay(); // 0 = воскресенье
+    var diff = now.getDate() - day + (day === 0 ? -6 : 1);
+    var monday = new Date(now.setDate(diff));
+    monday.setHours(0, 0, 0, 0);
+    return monday.toISOString();
+}
+
+function getWeeklyAttempts() {
+    var attempts = getAttempts();
+    var monday = getMondayOfCurrentWeek();
+    return attempts.filter(function (a) {
+        return a.date >= monday;
+    });
+}
+
+function getWeeklyProgress() {
+    return getWeeklyAttempts().length;
 }

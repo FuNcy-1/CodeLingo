@@ -47,6 +47,7 @@ document.getElementById("clear-btn").addEventListener("click", function () {
     renderStats();
     renderTopics();
     renderAchievements();
+    renderGoal();
     renderHistory();
 });
 
@@ -69,7 +70,41 @@ function renderHistory() {
     document.getElementById("history-block").innerHTML = html;
 }
 
+function renderGoal() {
+    var goal = getWeeklyGoal();
+    var progress = getWeeklyProgress();
+    var html = "";
+
+    html += "<p class=\"goal-text\">Цель на неделю: ";
+    html += "<select id='goal-select'>";
+    html += "<option value='3'" + (goal === 3 ? " selected" : "") + ">3 викторины</option>";
+    html += "<option value='5'" + (goal === 5 ? " selected" : "") + ">5 викторин</option>";
+    html += "<option value='10'" + (goal === 10 ? " selected" : "") + ">10 викторин</option>";
+    html += "</select></p>";
+
+    html += "<p class=\"goal-progress\">Прогресс: <b>" + progress + " из " + goal + "</b> викторин</p>";
+
+    if (progress >= goal) {
+        html += "<p class=\"goal-done\">✅ Цель выполнена!</p>";
+    }
+
+    html += "<button id='save-goal-btn' class=\"goal-save-btn\">Сохранить цель</button>";
+
+    document.getElementById("goal-block").innerHTML = html;
+
+    document.getElementById("goal-select").addEventListener("change", function () {
+        saveWeeklyGoal(Number(this.value));
+        renderGoal();
+    });
+
+    document.getElementById("save-goal-btn").addEventListener("click", function () {
+        saveWeeklyGoal(Number(document.getElementById("goal-select").value));
+        renderGoal();
+    });
+}
+
 renderStats();
 renderTopics();
 renderAchievements();
+renderGoal();
 renderHistory();
