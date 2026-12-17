@@ -60,3 +60,21 @@ updateStartButton();
 document.getElementById("profile-btn").addEventListener("click", function () {
     window.location.href = "profile.html";
 });
+
+// быстрый повтор
+
+var repeatButton = document.getElementById("repeat-btn");
+var lastAttempt = getLastAttempt();
+
+if (lastAttempt) {
+    repeatButton.textContent = "Снова пройти " + lastAttempt.topic.toUpperCase() + " · " + lastAttempt.difficulty;
+    repeatButton.style.display = "inline-block";
+
+    repeatButton.addEventListener("click", function () {
+        var params = new URLSearchParams({
+            topic: lastAttempt.topic,
+            difficulty: lastAttempt.difficulty
+        });
+        window.location.href = "quiz.html?" + params.toString();
+    });
+}
