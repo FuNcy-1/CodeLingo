@@ -6,7 +6,6 @@ let selectedDifficulty = null;
 const topicButtons = document.querySelectorAll(".topic-btn");
 const difficultyButtons = document.querySelectorAll(".diff-btn");
 const startButton = document.getElementById("start-btn");
-const recordsButton = document.getElementById("records-btn");
 
 // Проверяем, выбраны ли оба параметра
 function updateStartButton() {
@@ -53,11 +52,6 @@ startButton.addEventListener("click", function () {
     });
 
     window.location.href = "quiz.html?" + params.toString();
-});
-
-// Переход на страницу рекордов
-recordsButton.addEventListener("click", function () {
-    window.location.href = "records.html";
 });
 
 // Начальное состояние кнопки

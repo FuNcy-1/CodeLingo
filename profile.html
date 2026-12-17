@@ -4,29 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Профиль — CodeLingo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>Профиль</h1>
+<body class="profile-page">
+    <div id="app" class="profile-card">
+        <h1>Профиль</h1>
+        <p class="subtitle">Твой прогресс в CodeLingo</p>
 
-    <div class="block">
-        <label>Имя: </label>
-        <input type="text" id="name-input" placeholder="Введите имя">
-        <button id="save-name-btn">Сохранить</button>
-    </div>
+        <div class="block profile-name-block">
+            <label for="name-input">Имя</label>
+            <div class="profile-name-row">
+                <input type="text" id="name-input" placeholder="Введите имя">
+                <button id="save-name-btn">Сохранить</button>
+            </div>
+        </div>
 
-    <h2>Статистика</h2>
-    <div id="stats-block"></div>
+        <div class="block profile-section">
+            <h2>Статистика</h2>
+            <div id="stats-block"></div>
+        </div>
 
-    <h2>Прогресс по темам</h2>
-    <div id="topics-block"></div>
+        <div class="block profile-section">
+            <h2>Прогресс по темам</h2>
+            <div id="topics-block"></div>
+        </div>
 
-    <h2>Достижения</h2>
-    <div id="achievements-block"></div>
+        <div class="block profile-section">
+            <h2>Достижения</h2>
+            <div id="achievements-block"></div>
+        </div>
 
-    <div class="btn-row main-actions">
-        <button id="clear-btn">Сбросить прогресс</button>
-        <a href="index.html"><button>На главную</button></a>
+        <div class="btn-row main-actions">
+            <button id="clear-btn">Сбросить прогресс</button>
+            <a href="index.html" class="button">На главную</a>
+        </div>
     </div>
 
     <script src="storage.js"></script>
