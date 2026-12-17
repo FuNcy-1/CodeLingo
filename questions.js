@@ -327,5 +327,127 @@ const questions = [
         answers: ["delete[] a;", "delete a;", "free(a);", "a = nullptr;"],
         correct: 0,
         explanation: "Память, выделенную через new[], освобождают с помощью delete[]."
+    },
+
+    // Задания с фрагментами кода
+    {
+        id: 37,
+        topic: "html",
+        difficulty: "easy",
+        question: "Какой текст станет ссылкой?",
+        code: "<p>Открыть\n  <a href=\"quiz.html\">тест</a>\n</p>",
+        answers: ["Открыть", "тест", "quiz.html", "Открыть тест"],
+        correct: 1,
+        explanation: "Ссылкой становится текст между <a> и </a>. Атрибут href задаёт адрес перехода."
+    },
+    {
+        id: 38,
+        topic: "html",
+        difficulty: "medium",
+        question: "Каким номером браузер по умолчанию отметит пункт «CSS»?",
+        code: "<ol start=\"3\">\n  <li>HTML</li>\n  <li>CSS</li>\n</ol>",
+        answers: ["1", "2", "3", "4"],
+        correct: 3,
+        explanation: "Атрибут start задаёт первому пункту номер 3. Следующий пункт получает номер 4."
+    },
+    {
+        id: 39,
+        topic: "html",
+        difficulty: "hard",
+        question: "Какие данные попадут в строку запроса после нажатия кнопки?",
+        code: "<form method=\"get\">\n  <input name=\"a\" value=\"1\" disabled>\n  <input name=\"b\" value=\"2\" readonly>\n  <button>OK</button>\n</form>",
+        answers: ["b=2", "a=1", "a=1&b=2", "Данных не будет"],
+        correct: 0,
+        explanation: "Браузер пропускает поле с disabled. Поле с readonly доступно только для чтения, но его значение отправляется."
+    },
+    {
+        id: 40,
+        topic: "css",
+        difficulty: "easy",
+        question: "Какого цвета будет текст элемента с классом note?",
+        code: ".note {\n  color: blue;\n  background: gold;\n}",
+        answers: ["Золотого", "Чёрного", "Синего", "Белого"],
+        correct: 2,
+        explanation: "Цвет текста задаёт color. Свойство background меняет фон."
+    },
+    {
+        id: 41,
+        topic: "css",
+        difficulty: "medium",
+        question: "Каким будет левый внутренний отступ?",
+        code: ".card {\n  padding: 4px 8px 12px;\n}",
+        answers: ["4px", "8px", "12px", "0px"],
+        correct: 1,
+        explanation: "При трёх значениях padding второе задаёт отступ сразу слева и справа."
+    },
+    {
+        id: 42,
+        topic: "css",
+        difficulty: "hard",
+        question: "Какова ширина области содержимого блока без отступов и рамок?",
+        code: ".box {\n  box-sizing: border-box;\n  width: 120px;\n  padding: 8px;\n  border: 2px solid;\n}",
+        answers: ["100px", "104px", "120px", "140px"],
+        correct: 0,
+        explanation: "В 120px входят отступы и рамки. Слева и справа они занимают по 10px, поэтому для содержимого остаётся 100px."
+    },
+    {
+        id: 43,
+        topic: "js",
+        difficulty: "easy",
+        question: "Что выведет консоль?",
+        code: "let count = 2;\ncount += 3;\nconsole.log(count * 2);",
+        answers: ["5", "7", "10", "23"],
+        correct: 2,
+        explanation: "После прибавления 3 переменная count равна 5. Умножение на 2 даёт 10."
+    },
+    {
+        id: 44,
+        topic: "js",
+        difficulty: "medium",
+        question: "Какое число выведет консоль?",
+        code: "let sum = 0;\nfor (let n of [2, 5, 6]) {\n  if (n % 2 === 0) sum += n;\n}\nconsole.log(sum);",
+        answers: ["2", "5", "13", "8"],
+        correct: 3,
+        explanation: "Условие пропускает в сумму только чётные числа 2 и 6."
+    },
+    {
+        id: 45,
+        topic: "js",
+        difficulty: "hard",
+        question: "Что выведет последний вызов?",
+        code: "function counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst next = counter();\nnext();\nconsole.log(next());",
+        answers: ["0", "1", "2", "undefined"],
+        correct: 2,
+        explanation: "Замыкание сохраняет переменную n между вызовами. Первый вызов увеличивает её до 1, второй до 2."
+    },
+    {
+        id: 46,
+        topic: "cpp",
+        difficulty: "easy",
+        question: "Что выведет этот фрагмент C++?",
+        code: "int x = 4;\nx *= 3;\nstd::cout << x;",
+        answers: ["12", "7", "43", "3"],
+        correct: 0,
+        explanation: "Оператор *= умножает текущее значение x на 3 и сохраняет результат в x."
+    },
+    {
+        id: 47,
+        topic: "cpp",
+        difficulty: "medium",
+        question: "Какое число выведет программа после цикла?",
+        code: "int sum = 0;\nfor (int i = 1; i <= 5; i += 2) {\n  sum += i;\n}\nstd::cout << sum;",
+        answers: ["6", "15", "5", "9"],
+        correct: 3,
+        explanation: "Переменная i принимает значения 1, 3 и 5. Их сумма равна 9."
+    },
+    {
+        id: 48,
+        topic: "cpp",
+        difficulty: "hard",
+        question: "Что выведет программа после двух циклов?",
+        code: "int a[] = {2, 4};\nfor (int x : a) x++;\nfor (int& x : a) x *= 2;\nstd::cout << a[0] + a[1];",
+        answers: ["6", "12", "14", "16"],
+        correct: 1,
+        explanation: "Первый цикл изменяет копии элементов. Во втором цикле x является ссылкой, поэтому элементы становятся равны 4 и 8."
     }
 ];
