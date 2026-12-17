@@ -2156,3 +2156,34 @@ body.profile-page {
         font-size: 0.78rem;
     }
 }
+@media (max-width: 600px) {
+    /* Меньше поле ввода имени в профиле */
+    .profile-name-row input {
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: 180px;
+        padding: 8px 10px;
+        font-size: 0.85rem;
+        border-radius: 12px;
+    }
+
+    /* Кнопка «Сохранить» рядом/под — компактнее */
+    .profile-name-row button {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        border-radius: 12px;
+        width: auto;
+        max-width: 120px;
+    }
+
+    /* Сам блок с именем — меньше отступы */
+    .profile-name-block {
+        padding: 0.8rem 0.9rem;
+        border-radius: 18px;
+    }
+
+    .profile-name-block label {
+        font-size: 0.78rem;
+        margin-bottom: 0.4rem;
+    }
+}
