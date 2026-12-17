@@ -13,6 +13,8 @@ for (const item of questions) {
 }
 
 const question = document.getElementById("question");
+const codeBlock = document.getElementById("codeBlock");
+const questionCode = document.getElementById("questionCode");
 const questionNumber = document.getElementById("questionNumber");
 const buttons = document.querySelectorAll("#answers button");
 
@@ -47,6 +49,10 @@ function showQuestion() {
     score.textContent = "XP: " + xp;
     questionNumber.textContent = "Вопрос " + (index + 1) + " из " + testQuestions.length;
     question.textContent = item.question;
+
+    // Выводим даже HTML-теги как текст. Для обычного вопроса скрываем блок.
+    questionCode.textContent = item.code || "";
+    codeBlock.hidden = !item.code;
 
     for (let i = 0; i < buttons.length; i++) {
         buttons[i].textContent = item.answers[i];
