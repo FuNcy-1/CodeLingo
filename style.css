@@ -162,9 +162,11 @@ body {
 }
 
 @keyframes floatOwl {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
+    0%   { transform: translateY(0px) rotate(0deg); }
+    25%  { transform: translateY(-6px) rotate(-1deg); }
+    50%  { transform: translateY(-12px) rotate(0deg); }
+    75%  { transform: translateY(-6px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
 }
 
 /* ----- Основной контейнер главной ----- */
@@ -233,7 +235,6 @@ h1 {
     flex-wrap: wrap;
 }
 
-/* Базовый стиль кнопок */
 button {
     padding: 14px 28px;
     font-size: 1.2rem;
@@ -264,7 +265,6 @@ button:hover {
     transform: scale(1.02);
 }
 
-/* Выбранная кнопка */
 button.selected {
     background: #58cc02;
     color: #ffffff;
@@ -284,7 +284,6 @@ button.selected:active {
     box-shadow: 0 2px 0 #2e7d00, 0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* Кнопка "Начать тест" */
 #start-btn {
     background: #58cc02;
     color: white;
@@ -336,6 +335,10 @@ button.selected:active {
 }
 
 .hidden {
+    display: none !important;
+}
+
+[hidden] {
     display: none !important;
 }
 
@@ -408,7 +411,6 @@ button.selected:active {
     margin-bottom: 1.5rem;
 }
 
-/* Панель работы над ошибками */
 #reviewPanel {
     background: #f6fff0;
     border: 2px dashed #b8d9b0;
@@ -487,7 +489,6 @@ button.selected:active {
     font-size: 0.95rem;
 }
 
-/* Блок викторины */
 #quiz {
     text-align: left;
 }
@@ -544,7 +545,6 @@ button.selected:active {
     margin-bottom: 1rem;
 }
 
-/* Блок с кодом */
 #codeBlock {
     background: #2d3a2d;
     color: #e6f2d9;
@@ -566,7 +566,6 @@ button.selected:active {
     color: inherit;
 }
 
-/* Кнопки ответов */
 #answers {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -622,7 +621,6 @@ button.selected:active {
     box-shadow: 0 5px 0 #a32a2a;
 }
 
-/* Задание на порядок строк */
 #orderTask {
     margin-bottom: 1.2rem;
 }
@@ -772,7 +770,6 @@ button.selected:active {
     word-break: break-word;
 }
 
-/* Сообщение */
 #message {
     font-weight: 800;
     font-size: 1.1rem;
@@ -786,7 +783,6 @@ button.selected:active {
     color: #ff4b4b;
 }
 
-/* Кнопка "Следующий вопрос" */
 #nextButton {
     display: block;
     width: 100%;
@@ -825,7 +821,6 @@ button.selected:active {
     transform: none;
 }
 
-/* Блок результата */
 #result {
     text-align: center;
     padding: 1rem 0;
@@ -915,715 +910,8 @@ button.selected:active {
     box-shadow: 0 2px 0 #a0c298;
 }
 
-/* ================== АДАПТИВ ================== */
-@media (max-width: 900px) {
-    #app {
-        margin-left: 0;
-    }
+/* ================== ПОДСКАЗКА / МНОЖЕСТВЕННЫЙ ВЫБОР / ВВОД ================== */
 
-    .mascot-float {
-        position: static;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        margin: 0 auto 1rem auto;
-        max-width: 720px;
-        width: 100%;
-        animation: none;
-        pointer-events: auto;
-    }
-
-    .mascot-avatar {
-        width: 100px;
-        height: 100px;
-        flex-shrink: 0;
-    }
-
-    .mascot-speech {
-        max-width: 280px;
-        text-align: left;
-        font-size: 0.95rem;
-        padding: 12px 16px;
-    }
-
-    .mascot-speech::before {
-        left: -12px;
-        top: 50%;
-        bottom: auto;
-        transform: translateY(-50%);
-        border-top: 10px solid transparent;
-        border-bottom: 10px solid transparent;
-        border-right: 14px solid #b8d9b0;
-        border-left: none;
-    }
-
-    .mascot-speech::after {
-        left: -8px;
-        top: 50%;
-        bottom: auto;
-        transform: translateY(-50%);
-        border-top: 8px solid transparent;
-        border-bottom: 8px solid transparent;
-        border-right: 12px solid #ffffff;
-        border-left: none;
-    }
-}
-
-@media (max-width: 550px) {
-    #app,
-    .quiz-page main {
-        padding: 1.5rem 1rem;
-        border-radius: 24px;
-    }
-
-    h1 {
-        font-size: 2.6rem;
-    }
-
-    .quiz-page header h1 {
-        font-size: 1.8rem;
-    }
-
-    .quiz-page header a {
-        padding: 6px 12px;
-        font-size: 0.85rem;
-    }
-
-    .block h2 {
-        font-size: 1.1rem;
-        padding: 0.2rem 1rem;
-    }
-
-    button {
-        padding: 12px 16px;
-        font-size: 1rem;
-        min-width: 80px;
-    }
-
-    #start-btn {
-        font-size: 1.1rem;
-        padding: 14px 24px;
-    }
-
-    .main-actions button {
-        min-width: 110px;
-    }
-
-    .profile-corner {
-        top: 16px;
-        right: 16px;
-    }
-
-    .profile-btn {
-        padding: 5px 5px 5px 14px;
-        gap: 8px;
-    }
-
-    .profile-label {
-        font-size: 0.8rem;
-    }
-
-    .profile-avatar {
-        width: 36px;
-        height: 36px;
-    }
-
-    .mascot-float {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .mascot-avatar {
-        width: 90px;
-        height: 90px;
-    }
-
-    .mascot-speech {
-        max-width: 100%;
-        text-align: center;
-        font-size: 0.9rem;
-        padding: 10px 14px;
-    }
-
-    .mascot-speech::before {
-        left: 50%;
-        top: -12px;
-        bottom: auto;
-        transform: translateX(-50%) rotate(90deg);
-        border-top: 10px solid transparent;
-        border-bottom: 10px solid transparent;
-        border-right: 14px solid #b8d9b0;
-        border-left: none;
-    }
-
-    .mascot-speech::after {
-        left: 50%;
-        top: -8px;
-        bottom: auto;
-        transform: translateX(-50%) rotate(90deg);
-        border-top: 8px solid transparent;
-        border-bottom: 8px solid transparent;
-        border-right: 12px solid #ffffff;
-        border-left: none;
-    }
-
-    #answers {
-        grid-template-columns: 1fr;
-    }
-
-    #question {
-        font-size: 1.2rem;
-    }
-
-    #resultTitle {
-        font-size: 1.6rem;
-    }
-
-    #orderControls {
-        flex-direction: column;
-    }
-
-    #orderControls button {
-        width: 100%;
-    }
-}
-
-@keyframes subtlePop {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.04); }
-    100% { transform: scale(1); }
-}
-
-#app::before {
-    content: "🐍";
-    position: relative;
-    display: block;
-    font-size: 1.8rem;
-    line-height: 1;
-    margin-bottom: -0.5rem;
-    opacity: 0.7;
-    transform: rotate(-5deg);
-}
-[hidden] {
-    display: none !important;
-}
-/* ================== СТРАНИЦА ПРОФИЛЯ ================== */
-body.profile-page {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 3rem;
-}
-
-.profile-card {
-    margin-left: 0 !important;
-    text-align: left;
-    max-width: 680px;
-}
-
-.profile-card h1 {
-    text-align: center;
-}
-
-.profile-card .subtitle {
-    text-align: center;
-}
-
-/* Блок с именем */
-.profile-name-block {
-    background: #f6fff0;
-    border: 2px dashed #b8d9b0;
-    border-radius: 24px;
-    padding: 1.2rem 1.4rem;
-}
-
-.profile-name-block label {
-    display: block;
-    font-weight: 800;
-    color: #3c4d3a;
-    margin-bottom: 0.6rem;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.profile-name-row {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.profile-name-row input {
-    flex: 1 1 200px;
-    padding: 12px 16px;
-    border-radius: 16px;
-    border: 2px solid #b8d9b0;
-    background: #ffffff;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    color: #2c3e2f;
-    box-shadow: 0 4px 0 #a0c298;
-    outline: none;
-    transition: border-color 0.1s ease;
-}
-
-.profile-name-row input:focus {
-    border-color: #58cc02;
-    box-shadow: 0 4px 0 #58cc02;
-}
-
-.profile-name-row button {
-    background: #58cc02;
-    color: #ffffff;
-    border: 2px solid #46a302;
-    box-shadow: 0 5px 0 #2e7d00;
-    padding: 12px 24px;
-    font-size: 1rem;
-    font-weight: 800;
-    border-radius: 16px;
-    cursor: pointer;
-    transition: all 0.08s ease;
-    min-width: auto;
-}
-
-.profile-name-row button:hover {
-    background: #6ee02e;
-    transform: scale(1.02);
-}
-
-.profile-name-row button:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #2e7d00;
-}
-
-/* Секции профиля */
-.profile-section {
-    background: #ffffff;
-    border: 2px solid #d0e8c5;
-    border-radius: 24px;
-    padding: 1.2rem 1.4rem;
-    box-shadow: 0 6px 0 #b8d9b0;
-    margin-top: 1.4rem;
-}
-
-.profile-section h2 {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #3c4d3a;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    margin-top: 0;
-    margin-bottom: 1rem;
-    display: inline-block;
-    background: #eef9e7;
-    padding: 0.3rem 1.2rem;
-    border-radius: 30px;
-    border: 2px solid #b8d9b0;
-    box-shadow: 0 3px 0 #a0c298;
-}
-
-/* Строки статистики */
-#stats-block p,
-#topics-block p {
-    margin: 0.45rem 0;
-    font-size: 1rem;
-    font-weight: 700;
-    color: #2c3e2f;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.55rem 0.9rem;
-    background: #f6fff0;
-    border-radius: 14px;
-    border: 2px solid #e0f0d4;
-}
-
-#stats-block p::before {
-    content: "•";
-    color: #58cc02;
-    font-size: 1.4rem;
-    margin-right: 8px;
-    line-height: 1;
-}
-
-#topics-block p {
-    color: #3c4d3a;
-}
-
-/* Достижения */
-#achievements-block p {
-    margin: 0.5rem 0;
-    padding: 0.7rem 1rem;
-    background: #f6fff0;
-    border: 2px solid #d0e8c5;
-    border-radius: 16px;
-    font-size: 0.98rem;
-    line-height: 1.4;
-    color: #2c3e2f;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-}
-
-#achievements-block p b {
-    color: #3c4d3a;
-}
-
-/* Кнопки внизу профиля */
-.profile-card .main-actions {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-}
-
-#clear-btn {
-    background: #ff4b4b;
-    color: #ffffff;
-    border: 2px solid #d63a3a;
-    box-shadow: 0 6px 0 #a32a2a;
-    font-weight: 800;
-    padding: 14px 28px;
-    border-radius: 18px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.08s ease;
-}
-
-#clear-btn:hover {
-    background: #ff6262;
-    transform: scale(1.02);
-}
-
-#clear-btn:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #a32a2a;
-}
-
-.profile-card .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 28px;
-    background: #ffffff;
-    color: #58cc02;
-    border: 2px solid #58cc02;
-    border-radius: 18px;
-    box-shadow: 0 6px 0 #3d9202;
-    font-weight: 800;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: all 0.08s ease;
-}
-
-.profile-card .button:hover {
-    background: #f0fff0;
-    transform: scale(1.02);
-}
-
-.profile-card .button:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #3d9202;
-}
-
-/* Адаптив профиля */
-@media (max-width: 550px) {
-    .profile-card {
-        padding: 1.5rem 1rem;
-    }
-
-    .profile-name-row {
-        flex-direction: column;
-    }
-
-    .profile-name-row button {
-        width: 100%;
-    }
-
-    .profile-card .main-actions {
-        flex-direction: column;
-    }
-
-    .profile-card .main-actions button,
-    .profile-card .button {
-        width: 100%;
-    }
-}
-
-/* История прохождений */
-.history-item {
-    text-align: left;
-    background: #f6fff0;
-    border: 2px solid #d0e8c5;
-    border-radius: 14px;
-    padding: 10px 16px;
-    margin: 8px 0;
-    font-weight: 600;
-    color: #3c4d3a;
-}
-
-.history-item b {
-    color: #58cc02;
-}
-
-.history-empty {
-    color: #8b9e7c;
-    font-weight: 600;
-    font-style: italic;
-}
-
-/* недельная цель */
-
-.goal-text {
-    font-weight: 700;
-    color: #3c4d3a;
-    font-size: 1.05rem;
-}
-
-#goal-select {
-    padding: 6px 12px;
-    border-radius: 12px;
-    border: 2px solid #b8d9b0;
-    background: #ffffff;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #3c4d3a;
-    box-shadow: 0 3px 0 #a0c298;
-    outline: none;
-    cursor: pointer;
-    margin-left: 8px;
-}
-
-#goal-select:hover {
-    border-color: #58cc02;
-}
-
-.goal-progress {
-    font-size: 1.1rem;
-    color: #3c4d3a;
-    margin-top: 8px;
-}
-
-.goal-progress b {
-    color: #58cc02;
-    font-size: 1.2rem;
-}
-
-.goal-done {
-    font-size: 1.15rem;
-    color: #58cc02;
-    font-weight: 800;
-    margin-top: 8px;
-}
-
-.goal-save-btn {
-    margin-top: 10px;
-    padding: 10px 20px;
-    font-size: 0.95rem;
-    border-radius: 14px;
-    background: #58cc02;
-    color: #ffffff;
-    border: 2px solid #46a302;
-    box-shadow: 0 4px 0 #2e7d00;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.08s ease;
-}
-
-.goal-save-btn:hover {
-    background: #6ee02e;
-    transform: scale(1.02);
-}
-
-.goal-save-btn:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 #2e7d00;
-}
-
-.repeat-btn {
-    background: #ffc800;
-    color: #ffffff;
-    border: 2px solid #e6b000;
-    box-shadow: 0 6px 0 #c99800, 0 8px 12px rgba(255, 200, 0, 0.3);
-    font-weight: 800;
-    font-size: 1.1rem;
-    padding: 14px 28px;
-    border-radius: 18px;
-    cursor: pointer;
-    transition: all 0.08s ease;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-}
-
-.repeat-btn:hover {
-    background: #ffd733;
-    border-color: #d4a000;
-    transform: scale(1.02);
-}
-
-.repeat-btn:active {
-    transform: translateY(4px);
-    box-shadow: 0 2px 0 #c99800, 0 5px 10px rgba(255, 200, 0, 0.2);
-}
-/* ================== НОВЫЕ БЛОКИ ПРОФИЛЯ ================== */
-
-/* Недельная цель */
-#goal-block {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-}
-
-#goal-block p {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 700;
-    color: #2c3e2f;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.6rem 0.9rem;
-    background: #f6fff0;
-    border-radius: 14px;
-    border: 2px solid #e0f0d4;
-}
-
-/* Если в goal-block есть progress-бар — оформим в стиле Duolingo */
-#goal-block progress {
-    width: 100%;
-    height: 16px;
-    border-radius: 40px;
-    overflow: hidden;
-    border: 2px solid #b8d9b0;
-    background: #eef9e7;
-    appearance: none;
-    -webkit-appearance: none;
-}
-
-#goal-block progress::-webkit-progress-bar {
-    background: #eef9e7;
-    border-radius: 40px;
-}
-
-#goal-block progress::-webkit-progress-value {
-    background: linear-gradient(90deg, #58cc02, #6ee02e);
-    border-radius: 40px;
-    transition: width 0.2s ease;
-}
-
-#goal-block progress::-moz-progress-bar {
-    background: linear-gradient(90deg, #58cc02, #6ee02e);
-    border-radius: 40px;
-}
-
-/* История прохождений */
-#history-block {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    max-height: 320px;
-    overflow-y: auto;
-    padding-right: 4px;
-}
-
-/* Строка истории */
-#history-block p,
-#history-block > div {
-    margin: 0;
-    padding: 0.7rem 1rem;
-    background: #f6fff0;
-    border: 2px solid #d0e8c5;
-    border-radius: 16px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #2c3e2f;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    line-height: 1.3;
-    box-shadow: 0 3px 0 #e0f0d4;
-}
-
-/* Если история выводится списком ul/li */
-#history-block ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-#history-block li {
-    margin: 0;
-    padding: 0.7rem 1rem;
-    background: #f6fff0;
-    border: 2px solid #d0e8c5;
-    border-radius: 16px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #2c3e2f;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    line-height: 1.3;
-    box-shadow: 0 3px 0 #e0f0d4;
-}
-
-/* Пустое состояние (если истории нет) */
-#history-block p.empty,
-#history-block .empty {
-    justify-content: center;
-    color: #8b9e7c;
-    font-weight: 600;
-    border-style: dashed;
-    box-shadow: none;
-    background: #ffffff;
-}
-
-/* Скроллбар истории — тонкий и зелёный */
-#history-block::-webkit-scrollbar {
-    width: 8px;
-}
-
-#history-block::-webkit-scrollbar-track {
-    background: #eef9e7;
-    border-radius: 8px;
-}
-
-#history-block::-webkit-scrollbar-thumb {
-    background: #b8d9b0;
-    border-radius: 8px;
-}
-
-#history-block::-webkit-scrollbar-thumb:hover {
-    background: #58cc02;
-}
-
-/* Адаптив для новых блоков */
-@media (max-width: 550px) {
-    #goal-block p,
-    #history-block p,
-    #history-block > div,
-    #history-block li {
-        font-size: 0.88rem;
-        padding: 0.55rem 0.75rem;
-    }
-}
-/* ================== НОВЫЕ ЭЛЕМЕНТЫ ВИКТОРИНЫ ================== */
-
-/* Гарантированное скрытие через hidden (важно для #answers с display:grid) */
-[hidden] {
-    display: none !important;
-}
-
-/* ----- Подсказка ----- */
 #hintBlock {
     background: #fff9e5;
     border: 2px dashed #ffc800;
@@ -1670,7 +958,6 @@ body.profile-page {
     color: #5a4a00;
 }
 
-/* ----- Множественный выбор ----- */
 #multipleTask {
     border: 2px solid #d0e8c5;
     border-radius: 20px;
@@ -1776,7 +1063,6 @@ body.profile-page {
     transform: none;
 }
 
-/* ----- Ввод текста ----- */
 #inputTask {
     display: flex;
     flex-direction: column;
@@ -1855,30 +1141,1027 @@ body.profile-page {
     transform: none;
 }
 
-/* Адаптив для новых элементов */
-@media (max-width: 550px) {
-    #hintBlock {
-        padding: 0.6rem 0.9rem;
+/* ================== СТРАНИЦА ПРОФИЛЯ ================== */
+
+body.profile-page {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 3rem;
+}
+
+.profile-card {
+    margin-left: 0 !important;
+    text-align: left;
+    max-width: 680px;
+}
+
+.profile-card h1,
+.profile-card .subtitle {
+    text-align: center;
+}
+
+.profile-name-block {
+    background: #f6fff0;
+    border: 2px dashed #b8d9b0;
+    border-radius: 24px;
+    padding: 1.2rem 1.4rem;
+}
+
+.profile-name-block label {
+    display: block;
+    font-weight: 800;
+    color: #3c4d3a;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-name-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.profile-name-row input {
+    flex: 1 1 200px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: 2px solid #b8d9b0;
+    background: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #2c3e2f;
+    box-shadow: 0 4px 0 #a0c298;
+    outline: none;
+    transition: border-color 0.1s ease;
+}
+
+.profile-name-row input:focus {
+    border-color: #58cc02;
+    box-shadow: 0 4px 0 #58cc02;
+}
+
+.profile-name-row button {
+    background: #58cc02;
+    color: #ffffff;
+    border: 2px solid #46a302;
+    box-shadow: 0 5px 0 #2e7d00;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 800;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.08s ease;
+    min-width: auto;
+}
+
+.profile-name-row button:hover {
+    background: #6ee02e;
+    transform: scale(1.02);
+}
+
+.profile-name-row button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #2e7d00;
+}
+
+.profile-section {
+    background: #ffffff;
+    border: 2px solid #d0e8c5;
+    border-radius: 24px;
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 6px 0 #b8d9b0;
+    margin-top: 1.4rem;
+}
+
+.profile-section h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #3c4d3a;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    display: inline-block;
+    background: #eef9e7;
+    padding: 0.3rem 1.2rem;
+    border-radius: 30px;
+    border: 2px solid #b8d9b0;
+    box-shadow: 0 3px 0 #a0c298;
+}
+
+#stats-block p,
+#topics-block p {
+    margin: 0.45rem 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2c3e2f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.9rem;
+    background: #f6fff0;
+    border-radius: 14px;
+    border: 2px solid #e0f0d4;
+}
+
+#stats-block p::before {
+    content: "•";
+    color: #58cc02;
+    font-size: 1.4rem;
+    margin-right: 8px;
+    line-height: 1;
+}
+
+#topics-block p {
+    color: #3c4d3a;
+}
+
+#achievements-block p {
+    margin: 0.5rem 0;
+    padding: 0.7rem 1rem;
+    background: #f6fff0;
+    border: 2px solid #d0e8c5;
+    border-radius: 16px;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: #2c3e2f;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#achievements-block p b {
+    color: #3c4d3a;
+}
+
+.profile-card .main-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+#clear-btn {
+    background: #ff4b4b;
+    color: #ffffff;
+    border: 2px solid #d63a3a;
+    box-shadow: 0 6px 0 #a32a2a;
+    font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 18px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.08s ease;
+}
+
+#clear-btn:hover {
+    background: #ff6262;
+    transform: scale(1.02);
+}
+
+#clear-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #a32a2a;
+}
+
+.profile-card .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    background: #ffffff;
+    color: #58cc02;
+    border: 2px solid #58cc02;
+    border-radius: 18px;
+    box-shadow: 0 6px 0 #3d9202;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.08s ease;
+}
+
+.profile-card .button:hover {
+    background: #f0fff0;
+    transform: scale(1.02);
+}
+
+.profile-card .button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #3d9202;
+}
+
+/* Недельная цель и история */
+#goal-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+#goal-block p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2c3e2f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.9rem;
+    background: #f6fff0;
+    border-radius: 14px;
+    border: 2px solid #e0f0d4;
+}
+
+#goal-block progress {
+    width: 100%;
+    height: 16px;
+    border-radius: 40px;
+    overflow: hidden;
+    border: 2px solid #b8d9b0;
+    background: #eef9e7;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+#goal-block progress::-webkit-progress-bar {
+    background: #eef9e7;
+    border-radius: 40px;
+}
+
+#goal-block progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #58cc02, #6ee02e);
+    border-radius: 40px;
+    transition: width 0.2s ease;
+}
+
+#goal-block progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #58cc02, #6ee02e);
+    border-radius: 40px;
+}
+
+#goal-select {
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 2px solid #b8d9b0;
+    background: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #3c4d3a;
+    box-shadow: 0 3px 0 #a0c298;
+    outline: none;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+#goal-select:hover {
+    border-color: #58cc02;
+}
+
+.goal-text,
+.goal-progress {
+    font-weight: 700;
+    color: #3c4d3a;
+    font-size: 1.05rem;
+}
+
+.goal-progress b {
+    color: #58cc02;
+    font-size: 1.2rem;
+}
+
+.goal-done {
+    font-size: 1.15rem;
+    color: #58cc02;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.goal-save-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    border-radius: 14px;
+    background: #58cc02;
+    color: #ffffff;
+    border: 2px solid #46a302;
+    box-shadow: 0 4px 0 #2e7d00;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.08s ease;
+}
+
+.goal-save-btn:hover {
+    background: #6ee02e;
+    transform: scale(1.02);
+}
+
+.goal-save-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #2e7d00;
+}
+
+#history-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+#history-block p,
+#history-block > div,
+#history-block li,
+.history-item {
+    margin: 0;
+    padding: 0.7rem 1rem;
+    background: #f6fff0;
+    border: 2px solid #d0e8c5;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #2c3e2f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.3;
+    box-shadow: 0 3px 0 #e0f0d4;
+    text-align: left;
+}
+
+.history-item b {
+    color: #58cc02;
+}
+
+.history-empty,
+#history-block .empty {
+    justify-content: center;
+    color: #8b9e7c;
+    font-weight: 600;
+    font-style: italic;
+    border-style: dashed;
+    box-shadow: none;
+    background: #ffffff;
+}
+
+#history-block ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#history-block::-webkit-scrollbar {
+    width: 8px;
+}
+
+#history-block::-webkit-scrollbar-track {
+    background: #eef9e7;
+    border-radius: 8px;
+}
+
+#history-block::-webkit-scrollbar-thumb {
+    background: #b8d9b0;
+    border-radius: 8px;
+}
+
+#history-block::-webkit-scrollbar-thumb:hover {
+    background: #58cc02;
+}
+
+.repeat-btn {
+    background: #ffc800;
+    color: #ffffff;
+    border: 2px solid #e6b000;
+    box-shadow: 0 6px 0 #c99800, 0 8px 12px rgba(255, 200, 0, 0.3);
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 14px 28px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.08s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.repeat-btn:hover {
+    background: #ffd733;
+    border-color: #d4a000;
+    transform: scale(1.02);
+}
+
+.repeat-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #c99800, 0 5px 10px rgba(255, 200, 0, 0.2);
+}
+
+/* ================== АДАПТИВ ================== */
+
+/* Планшеты и небольшие экраны */
+@media (max-width: 900px) {
+    body {
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 0.75rem;
+    }
+
+    /* Профиль — сбоку слева сверху */
+    .profile-corner {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        right: auto;
+        display: flex;
+        justify-content: flex-start;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        z-index: 100;
+    }
+
+    /* Сова — сверху над основным блоком */
+    .mascot-float {
+        position: static;
+        animation: none;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto 1rem auto;
+        pointer-events: auto;
+    }
+
+    .mascot-avatar {
+        width: 90px;
+        height: 90px;
+        flex-shrink: 0;
+    }
+
+    .mascot-speech {
+        max-width: none;
+        flex: 1;
+        text-align: left;
+        font-size: 0.9rem;
+        padding: 10px 14px;
+    }
+
+    .mascot-speech::before {
+        left: -12px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 14px solid #b8d9b0;
+        border-left: none;
+    }
+
+    .mascot-speech::after {
+        left: -8px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-right: 12px solid #ffffff;
+        border-left: none;
+    }
+
+    /* Основной блок — по центру, на всю доступную ширину */
+    #app {
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+        max-width: 720px;
+        padding: 1.5rem 1.25rem;
+        border-radius: 26px;
+    }
+
+    .quiz-page {
+        padding-top: 0.5rem;
+    }
+
+    .quiz-page header {
+        margin-bottom: 0.75rem;
+        padding: 0;
+    }
+
+    .quiz-page main {
+        padding: 1.5rem 1.25rem;
+        border-radius: 26px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+    }
+
+    .profile-page {
+        padding-top: 1rem;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+    body {
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 0.5rem 1.5rem;
+        font-size: 15px;
+    }
+
+    /* Профиль — сбоку слева сверху */
+    .profile-corner {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        right: auto;
+        justify-content: flex-start;
+        margin: 0;
+    }
+
+    .profile-btn {
+        padding: 4px 4px 4px 10px;
+        gap: 5px;
+        border-width: 2px;
+        box-shadow: 0 3px 0 #3d9202, 0 4px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-label {
+        font-size: 0.7rem;
+    }
+
+    .profile-avatar {
+        width: 30px;
+        height: 30px;
+        border-width: 2px;
+    }
+
+    /* Сова — сверху над основным блоком, по центру */
+    .mascot-float {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 0 auto 0.75rem auto;
+    }
+
+    .mascot-avatar {
+        width: 70px;
+        height: 70px;
+    }
+
+    .mascot-speech {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+        border-radius: 18px;
+    }
+
+    .mascot-speech::before {
+        border-right: 12px solid #b8d9b0;
+        left: -10px;
+    }
+
+    .mascot-speech::after {
+        border-right: 10px solid #ffffff;
+        left: -7px;
+    }
+
+    /* Основной блок — на всю ширину, по центру */
+    #app {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 100%;
+        padding: 1.1rem 0.9rem 1.3rem;
+        border-radius: 22px;
+        box-shadow: 0 8px 0 0 #b8d9b0, 0 14px 24px -12px rgba(0, 0, 0, 0.18);
+    }
+
+    .quiz-page main {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 100%;
+        padding: 1.1rem 0.9rem 1.3rem;
+        border-radius: 22px;
+        box-shadow: 0 8px 0 0 #b8d9b0, 0 14px 24px -12px rgba(0, 0, 0, 0.18);
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .quiz-page header h1 {
+        font-size: 1.5rem;
+    }
+
+    .quiz-page header a {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 1.2rem;
+        padding-bottom: 0.8rem;
+    }
+
+    .block {
+        margin: 1.1rem auto;
+    }
+
+    .block h2,
+    .profile-section h2 {
+        font-size: 0.95rem;
+        padding: 0.25rem 0.9rem;
+        letter-spacing: 0.5px;
+    }
+
+    button {
+        padding: 10px 14px;
+        font-size: 0.95rem;
+        min-width: 70px;
+        border-radius: 14px;
+        box-shadow: 0 4px 0 #cfcfcf, 0 6px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-row {
+        gap: 8px;
+    }
+
+    .block .btn-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .block .btn-row button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #start-btn {
+        width: 100%;
+        max-width: none;
+        font-size: 1.05rem;
+        padding: 14px 18px;
+        border-radius: 18px;
+    }
+
+    .main-actions {
+        margin-top: 1.4rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .main-actions button,
+    .main-actions .button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #questionNumber {
+        font-size: 0.78rem;
+    }
+
+    #quizProgress {
+        height: 13px;
+        margin-bottom: 0.6rem;
+    }
+
+    #score {
+        font-size: 0.95rem;
+        margin-bottom: 0.6rem;
+    }
+
+    #question {
+        font-size: 1.05rem;
+        line-height: 1.35;
+        margin-bottom: 0.8rem;
+    }
+
+    #codeBlock {
+        font-size: 0.8rem;
+        padding: 0.7rem 0.85rem;
+        border-radius: 14px;
+        margin-bottom: 0.9rem;
+        max-height: 220px;
+        overflow: auto;
+    }
+
+    #answers {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 0.9rem;
+    }
+
+    #answers button {
+        padding: 11px 14px;
+        font-size: 0.92rem;
+        border-radius: 14px;
+        box-shadow: 0 4px 0 #b8d9b0;
     }
 
     #multipleTask {
-        padding: 0.8rem 0.9rem;
+        padding: 0.7rem 0.8rem;
+        border-radius: 16px;
+    }
+
+    #multipleTask legend {
+        font-size: 0.82rem;
+    }
+
+    #multipleOptions {
+        gap: 7px;
+        margin: 0.6rem 0;
     }
 
     #multipleOptions label {
-        font-size: 0.9rem;
-        padding: 10px 12px;
+        font-size: 0.85rem;
+        padding: 9px 11px;
+        border-radius: 12px;
+    }
+
+    #multipleOptions input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+    }
+
+    #checkMultiple,
+    #checkInput {
+        width: 100%;
+        max-width: none;
+        font-size: 0.92rem;
+        padding: 11px 14px;
+        border-radius: 14px;
+    }
+
+    #inputTask {
+        gap: 8px;
+    }
+
+    #inputTask label {
+        font-size: 0.82rem;
     }
 
     #answerInput {
-        font-size: 0.95rem;
-        padding: 12px 14px;
+        font-size: 0.9rem;
+        padding: 11px 13px;
+        border-radius: 14px;
     }
 
-    #checkInput,
-    #checkMultiple {
+    #lineOptions {
+        gap: 7px;
+    }
+
+    #lineOptions button {
+        font-size: 0.82rem;
+        padding: 10px 12px;
+        border-radius: 12px;
+    }
+
+    #yourCode,
+    #correctCode {
+        font-size: 0.8rem;
+        padding: 0.7rem 0.85rem;
+        border-radius: 14px;
+    }
+
+    #orderControls {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    #orderControls button {
         width: 100%;
+        font-size: 0.85rem;
+        padding: 10px 12px;
+        border-radius: 12px;
+    }
+
+    #message {
+        font-size: 0.92rem;
+        margin: 0.7rem 0;
+    }
+
+    #nextButton {
         max-width: none;
-        align-self: stretch;
+        width: 100%;
+        font-size: 1rem;
+        padding: 13px 18px;
+        border-radius: 16px;
+    }
+
+    #hintBlock {
+        padding: 0.6rem 0.85rem;
+        border-radius: 14px;
+    }
+
+    #hintBlock summary {
+        font-size: 0.88rem;
+    }
+
+    #hintText {
+        font-size: 0.85rem;
+    }
+
+    #resultTitle {
+        font-size: 1.4rem;
+    }
+
+    #finalScore {
+        font-size: 1.15rem;
+    }
+
+    #finalScore,
+    #correctCount,
+    #wrongCount {
+        font-size: 0.95rem;
+    }
+
+    #restartButton {
+        width: 100%;
+        font-size: 1rem;
+        padding: 13px 18px;
+        border-radius: 16px;
+    }
+
+    #reviewLink {
+        width: 100%;
+        font-size: 0.95rem;
+        padding: 12px 16px;
+        border-radius: 14px;
+    }
+
+    #reviewPanel {
+        padding: 1rem 0.85rem;
+        border-radius: 18px;
+    }
+
+    #reviewPanel h2 {
+        font-size: 1.1rem;
+    }
+
+    #reviewPanel p {
+        font-size: 0.85rem;
+    }
+
+    #reviewPanel form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #reviewPanel select,
+    #reviewPanel button[type="submit"] {
+        width: 100%;
+    }
+
+    .profile-name-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .profile-name-row input {
+        font-size: 0.92rem;
+        padding: 10px 12px;
+    }
+
+    .profile-name-row button {
+        width: 100%;
+        font-size: 0.92rem;
+        padding: 11px 14px;
+    }
+
+    .profile-section {
+        padding: 0.9rem 0.8rem;
+        border-radius: 18px;
+        margin-top: 1rem;
+    }
+
+    #stats-block p,
+    #topics-block p,
+    #achievements-block p,
+    #goal-block p,
+    #history-block p,
+    #history-block li,
+    #history-block > div,
+    .history-item {
+        font-size: 0.84rem;
+        padding: 0.5rem 0.65rem;
+    }
+
+    .profile-card .main-actions button,
+    .profile-card .button {
+        width: 100%;
+        font-size: 0.95rem;
+        padding: 12px 16px;
+    }
+}
+
+/* ================== АНИМАЦИИ ДЛЯ СОВЫ ================== */
+
+@keyframes wingFlap {
+    0%, 100% { transform: rotate(0deg); }
+    50%      { transform: rotate(6deg); }
+}
+
+@keyframes owlBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%           { transform: scaleY(0.1); }
+}
+
+@keyframes speechPop {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.03); }
+}
+
+@media (min-width: 901px) {
+    .mascot-float {
+        animation: floatOwl 4s ease-in-out infinite;
+    }
+
+    .mascot-avatar svg ellipse:nth-of-type(7),
+    .mascot-avatar svg ellipse:nth-of-type(8) {
+        transform-origin: center;
+        animation: wingFlap 2.5s ease-in-out infinite;
+    }
+
+    .mascot-avatar svg circle:nth-of-type(5),
+    .mascot-avatar svg circle:nth-of-type(6),
+    .mascot-avatar svg circle:nth-of-type(7),
+    .mascot-avatar svg circle:nth-of-type(8) {
+        transform-origin: center;
+        animation: owlBlink 5s ease-in-out infinite;
+    }
+
+    .mascot-speech {
+        animation: speechPop 3s ease-in-out infinite;
+    }
+}
+
+@media (max-width: 900px) {
+    .mascot-float,
+    .mascot-avatar svg ellipse,
+    .mascot-avatar svg circle,
+    .mascot-speech {
+        animation: none !important;
+    }
+}
+
+/* ================== МЕЛКИЕ АНИМАЦИИ ================== */
+
+@keyframes subtlePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+#app::before {
+    content: "🐍";
+    position: relative;
+    display: block;
+    font-size: 1.8rem;
+    line-height: 1;
+    margin-bottom: -0.5rem;
+    opacity: 0.7;
+    transform: rotate(-5deg);
+}
+
+/* Очень маленькие экраны (320–360px) */
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    #question {
+        font-size: 0.98rem;
+    }
+
+    button {
+        font-size: 0.88rem;
+        padding: 9px 10px;
+    }
+
+    .mascot-avatar {
+        width: 56px;
+        height: 56px;
+    }
+
+    .mascot-speech {
+        font-size: 0.75rem;
+        padding: 7px 9px;
+    }
+
+    #lineOptions button,
+    #answers button {
+        font-size: 0.78rem;
     }
 }
