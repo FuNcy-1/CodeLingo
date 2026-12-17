@@ -57,6 +57,26 @@ const checkLines = document.getElementById("checkLines");
 const orderSolution = document.getElementById("orderSolution");
 const correctCode = document.getElementById("correctCode");
 
+const inputTask = document.getElementById("inputTask");
+const answerInput = document.getElementById("answerInput");
+const checkInput = document.getElementById("checkInput");
+
+answerInput.oninput = function () {
+    checkInput.disabled = answered || answerInput.value.trim() === "";
+};
+
+inputTask.onsubmit = function (event) {
+    event.preventDefault();
+    const item = testQuestions[currentIndex];
+    const answer = answerInput.value.trim();
+    if (answered || answer === "" || item.type !== "input") return;
+
+    answerInput.disabled = true;
+    checkInput.disabled = true;
+    checkAnswer(item, answer === item.answer);
+    nextButton.focus();
+};
+
 function showOrderTask(item) {
     // Перемешиваем копию, сохраняя исходный ответ в банке.
     const lines = item.lines.slice();
@@ -141,8 +161,18 @@ function showQuestion() {
     codeBlock.hidden = !item.code;
 
     const isOrder = item.type === "order";
-    answers.hidden = isOrder;
+    const isInput = item.type === "input";
+    answers.hidden = isOrder || isInput;
     orderTask.hidden = !isOrder;
+    inputTask.hidden = !isInput;
+    if (isInput) {
+        answerInput.value = "";
+        answerInput.disabled = false;
+        checkInput.disabled = true;
+        answerInput.focus();
+        return;
+    }
+
     if (isOrder) {
         showOrderTask(item);
         return;
@@ -210,9 +240,12 @@ function checkAnswer(item, isCorrect) {
         // Списываем только те очки, которые уже есть.
         const lost = Math.min(xp, penalty);
         xp -= lost;
-        message.textContent = item.type === "order"
-            ? "Неправильный порядок строк."
-            : "Неправильно. Правильный ответ: " + item.answers[item.correct] + ".";
+        if (item.type === "order") {
+            message.textContent = "Неправильный порядок строк.";
+        } else {
+            const solution = item.type === "input" ? item.answer : item.answers[item.correct];
+            message.textContent = "Неправильно. Правильный ответ: " + solution + ".";
+        }
         if (lost > 0) {
             message.textContent += " −" + lost + " XP.";
         }
@@ -249,8 +282,8 @@ function nextQuestion() {
 
     if (currentIndex < testQuestions.length) {
         showQuestion();
-        if (orderTask.hidden) buttons[0].focus();
-        else lineOptions.querySelector("button").focus();
+        if (!answers.hidden) buttons[0].focus();
+        if (!orderTask.hidden) lineOptions.querySelector("button").focus();
     } else {
         showResult();
     }
