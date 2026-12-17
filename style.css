@@ -1374,3 +1374,72 @@ body.profile-page {
     font-weight: 600;
     font-style: italic;
 }
+
+/* недельная цель */
+
+.goal-text {
+    font-weight: 700;
+    color: #3c4d3a;
+    font-size: 1.05rem;
+}
+
+#goal-select {
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 2px solid #b8d9b0;
+    background: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #3c4d3a;
+    box-shadow: 0 3px 0 #a0c298;
+    outline: none;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+#goal-select:hover {
+    border-color: #58cc02;
+}
+
+.goal-progress {
+    font-size: 1.1rem;
+    color: #3c4d3a;
+    margin-top: 8px;
+}
+
+.goal-progress b {
+    color: #58cc02;
+    font-size: 1.2rem;
+}
+
+.goal-done {
+    font-size: 1.15rem;
+    color: #58cc02;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.goal-save-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    border-radius: 14px;
+    background: #58cc02;
+    color: #ffffff;
+    border: 2px solid #46a302;
+    box-shadow: 0 4px 0 #2e7d00;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.08s ease;
+}
+
+.goal-save-btn:hover {
+    background: #6ee02e;
+    transform: scale(1.02);
+}
+
+.goal-save-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #2e7d00;
+}
