@@ -1,81 +1,1110 @@
-/* База. Марьяна, переделывай под дизайн, но классы .selected и .hidden не удаляй */
+/* ========== D U O L I N G O   S T Y L E   (единый style.css) ========== */
+/* Классы .selected и .hidden сохранены — логика app.js и quiz.js работает */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f7f7f7;
+    min-height: 100vh;
+    font-family: 'Nunito', 'Segoe UI', 'Arial', sans-serif;
+    background: #f0f7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    color: #2c3e2f;
+    position: relative;
+    overflow-x: hidden;
     text-align: center;
 }
 
-h1 {
+/* ================== ГЛАВНАЯ ================== */
+
+/* ----- Угловой блок профиля ----- */
+.profile-corner {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 100;
+}
+
+.profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 6px 6px 20px;
+    background: #ffffff;
+    border: 2px solid #58cc02;
+    border-radius: 40px;
+    box-shadow: 0 4px 0 #3d9202, 0 6px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    transition: all 0.08s ease;
+}
+
+.profile-btn:hover {
+    background: #f0fff0;
+    border-color: #6ee02e;
+    transform: scale(1.03);
+}
+
+.profile-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #3d9202, 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.profile-label {
+    font-size: 0.95rem;
+    font-weight: 800;
     color: #58cc02;
-    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.profile-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #58cc02;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #58cc02;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ----- Сова-помощник ----- */
+.mascot-float {
+    position: fixed;
+    left: 40px;
+    bottom: 60px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+    user-select: none;
+    animation: floatOwl 3.5s ease-in-out infinite;
+}
+
+.mascot-avatar {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 12px 12px rgba(88, 204, 2, 0.25));
+}
+
+.mascot-avatar svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.mascot-speech {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid #b8d9b0;
+    border-radius: 24px;
+    padding: 14px 20px;
+    box-shadow: 0 6px 0 #a0c298, 0 8px 12px rgba(0, 0, 0, 0.08);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #2e5a1e;
+    line-height: 1.35;
+    max-width: 220px;
+    text-align: center;
+    letter-spacing: 0.2px;
+    pointer-events: auto;
+}
+
+.mascot-speech::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 14px solid #b8d9b0;
+}
+
+.mascot-speech::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 12px solid #ffffff;
+}
+
+.mascot-speech .highlight {
+    color: #58cc02;
+    font-weight: 800;
+}
+
+@keyframes floatOwl {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ----- Основной контейнер главной ----- */
+#app {
+    max-width: 720px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 32px;
+    box-shadow: 0 12px 0 0 #b8d9b0, 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+    padding: 2.2rem 2rem 2.5rem;
+    border: 2px solid #d0e8c5;
+    transition: all 0.1s ease;
+    position: relative;
+    z-index: 10;
+    margin-left: 140px;
+}
+
+h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #58cc02;
+    text-shadow: 4px 4px 0 #e0f0d4, 6px 6px 0 rgba(88, 204, 2, 0.2);
+    margin: 0 0 0.1rem 0;
+    line-height: 1;
+    text-align: center;
+    word-break: break-word;
 }
 
 .subtitle {
-    color: #777;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #8b9e7c;
+    margin-top: 0.25rem;
+    margin-bottom: 2rem;
+    letter-spacing: 0.3px;
+    border-bottom: 2px dashed #d3e6c8;
+    padding-bottom: 1.2rem;
 }
 
 .block {
-    margin: 20px auto;
+    margin: 1.8rem auto;
+    text-align: center;
 }
 
-.button {
+.block h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #3c4d3a;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     display: inline-block;
-    padding: 12px 24px;
-    border: 2px solid #e5e5e5;
-    border-radius: 12px;
-    background: white;
-    color: black;
-    text-decoration: none;
+    background: #eef9e7;
+    padding: 0.3rem 1.8rem;
+    border-radius: 40px;
+    border: 2px solid #b8d9b0;
+    box-shadow: 0 4px 0 #a0c298;
 }
 
 .btn-row {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 14px;
     flex-wrap: wrap;
 }
 
+/* Базовый стиль кнопок */
 button {
-    padding: 12px 24px;
-    font-size: 16px;
-    border: 2px solid #e5e5e5;
-    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    border: 2px solid #e2e2e2;
+    border-radius: 18px;
     background: #ffffff;
+    color: #3c4d3a;
     cursor: pointer;
+    box-shadow: 0 6px 0 #cfcfcf, 0 8px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.05s ease-in;
+    letter-spacing: 0.3px;
+    flex: 0 1 auto;
+    min-width: 110px;
+    position: relative;
+    line-height: 1.2;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #a0a0a0, 0 5px 10px rgba(0, 0, 0, 0.1);
 }
 
 button:hover {
-    background: #f0f0f0;
+    background: #fafafa;
+    border-color: #c0d6b0;
+    transform: scale(1.02);
 }
 
+/* Выбранная кнопка */
 button.selected {
     background: #58cc02;
     color: #ffffff;
     border-color: #46a302;
+    box-shadow: 0 6px 0 #2e7d00, 0 8px 12px rgba(88, 204, 2, 0.3);
+    animation: subtlePop 0.2s ease;
 }
 
+button.selected:hover {
+    background: #6ee02e;
+    border-color: #3d9202;
+    animation: none;
+}
+
+button.selected:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #2e7d00, 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Кнопка "Начать тест" */
 #start-btn {
     background: #58cc02;
-    color: #ffffff;
-    border-color: #46a302;
-    font-weight: bold;
+    color: white;
+    border: 2px solid #46a302;
+    box-shadow: 0 6px 0 #2e7d00, 0 8px 12px rgba(88, 204, 2, 0.3);
+    font-weight: 800;
+    font-size: 1.3rem;
+    padding: 16px 36px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 20px;
 }
 
-.main-actions {
-    margin-top: 30px;
+#start-btn:hover:not(:disabled) {
+    background: #6ee02e;
+    border-color: #3d9202;
+    transform: scale(1.02);
 }
 
-.hidden {
-    display: none;
+#start-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #2e7d00, 0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
 #start-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
+    box-shadow: 0 4px 0 #7f8c7f, 0 6px 10px rgba(0, 0, 0, 0.1);
+    background: #a0b89c;
+    border-color: #7f9a7a;
+    color: #f0f0f0;
 }
 
 #start-btn:disabled:hover {
     opacity: 0.5;
+    transform: none;
+    background: #a0b89c;
+    border-color: #7f9a7a;
+}
+
+.main-actions {
+    margin-top: 2.5rem;
+    gap: 16px;
+}
+
+.main-actions button {
+    min-width: 140px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ================== СТРАНИЦА ВИКТОРИНЫ ================== */
+
+.quiz-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 2rem;
+}
+
+.quiz-page header {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
+}
+
+.quiz-page header a {
+    font-weight: 700;
+    color: #58cc02;
+    text-decoration: none;
+    background: #eef9e7;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 2px solid #b8d9b0;
+    box-shadow: 0 4px 0 #a0c298;
+    transition: all 0.08s ease;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+.quiz-page header a:hover {
+    background: #ffffff;
+    border-color: #58cc02;
+    transform: scale(1.03);
+}
+
+.quiz-page header a:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #a0c298;
+}
+
+.quiz-page header h1 {
+    font-size: 2.2rem;
+    margin: 0;
+    color: #58cc02;
+    text-shadow: 3px 3px 0 #e0f0d4;
+}
+
+.quiz-page main {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border-radius: 32px;
+    box-shadow: 0 12px 0 0 #b8d9b0, 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+    padding: 2rem 2rem 2.5rem;
+    border: 2px solid #d0e8c5;
+    position: relative;
+    z-index: 10;
+    margin-bottom: 2rem;
+}
+
+.quiz-page section {
+    margin-bottom: 1.5rem;
+}
+
+/* Панель работы над ошибками */
+#reviewPanel {
+    background: #f6fff0;
+    border: 2px dashed #b8d9b0;
+    border-radius: 24px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#reviewPanel h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #3c4d3a;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+#reviewPanel p {
+    color: #5f7a56;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+#reviewPanel form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+#reviewPanel select {
+    padding: 10px 16px;
+    border-radius: 16px;
+    border: 2px solid #b8d9b0;
+    background: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #3c4d3a;
+    box-shadow: 0 4px 0 #a0c298;
+    outline: none;
+    cursor: pointer;
+}
+
+#reviewPanel select:hover {
+    border-color: #58cc02;
+}
+
+#reviewPanel button[type="submit"] {
+    padding: 10px 24px;
+    font-size: 1rem;
+    border-radius: 16px;
+    background: #58cc02;
+    color: #ffffff;
+    border: 2px solid #46a302;
+    box-shadow: 0 4px 0 #2e7d00;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.08s ease;
+}
+
+#reviewPanel button[type="submit"]:hover {
+    background: #6ee02e;
+    transform: scale(1.02);
+}
+
+#reviewPanel button[type="submit"]:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #2e7d00;
+}
+
+#reviewStatus {
+    margin-top: 1rem;
+    font-weight: 700;
+    color: #58cc02;
+    font-size: 0.95rem;
+}
+
+/* Блок викторины */
+#quiz {
+    text-align: left;
+}
+
+#questionNumber {
+    font-weight: 700;
+    color: #8b9e7c;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+#quizProgress {
+    width: 100%;
+    height: 16px;
+    border-radius: 40px;
+    overflow: hidden;
+    border: 2px solid #b8d9b0;
+    background: #eef9e7;
+    appearance: none;
+    -webkit-appearance: none;
+    margin-bottom: 0.8rem;
+}
+
+#quizProgress::-webkit-progress-bar {
+    background: #eef9e7;
+    border-radius: 40px;
+}
+
+#quizProgress::-webkit-progress-value {
+    background: linear-gradient(90deg, #58cc02, #6ee02e);
+    border-radius: 40px;
+    transition: width 0.2s ease;
+}
+
+#quizProgress::-moz-progress-bar {
+    background: linear-gradient(90deg, #58cc02, #6ee02e);
+    border-radius: 40px;
+}
+
+#score {
+    font-weight: 800;
+    color: #58cc02;
+    font-size: 1.1rem;
+    margin: 0.2rem 0 1rem 0;
+}
+
+#question {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #2c3e2f;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+/* Блок с кодом */
+#codeBlock {
+    background: #2d3a2d;
+    color: #e6f2d9;
+    padding: 1rem 1.2rem;
+    border-radius: 18px;
+    font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    margin-bottom: 1.2rem;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2), 0 6px 0 #1e2a1e;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#codeBlock code {
+    font-family: inherit;
+    color: inherit;
+}
+
+/* Кнопки ответов */
+#answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.2rem;
+}
+
+#answers button {
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 1rem;
+    min-width: 0;
+    width: 100%;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 2px solid #d0e8c5;
+    box-shadow: 0 5px 0 #b8d9b0;
+    color: #2c3e2f;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.08s ease;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+#answers button:hover:not(:disabled) {
+    background: #f6fff0;
+    border-color: #58cc02;
+    transform: scale(1.02);
+}
+
+#answers button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #b8d9b0;
+}
+
+#answers button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+#answers button.correct {
+    background: #58cc02;
+    color: #ffffff;
+    border-color: #46a302;
+    box-shadow: 0 5px 0 #2e7d00;
+}
+
+#answers button.wrong {
+    background: #ff4b4b;
+    color: #ffffff;
+    border-color: #d63a3a;
+    box-shadow: 0 5px 0 #a32a2a;
+}
+
+/* Задание на порядок строк */
+#orderTask {
+    margin-bottom: 1.2rem;
+}
+
+#orderTask p {
+    font-weight: 600;
+    color: #5f7a56;
+    margin-bottom: 0.8rem;
+}
+
+#lineOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+#lineOptions button {
+    text-align: left;
+    padding: 12px 18px;
+    font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+    border-radius: 14px;
+    background: #f6fff0;
+    border: 2px solid #b8d9b0;
+    box-shadow: 0 4px 0 #a0c298;
+    color: #2c3e2f;
+    cursor: pointer;
+    transition: all 0.08s ease;
+    width: 100%;
+    min-width: 0;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#lineOptions button:hover:not(:disabled) {
+    background: #ffffff;
+    border-color: #58cc02;
+    transform: scale(1.01);
+}
+
+#lineOptions button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #a0c298;
+}
+
+#lineOptions button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#orderTask h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #3c4d3a;
+    margin: 1rem 0 0.5rem;
+    text-align: left;
+}
+
+#yourCode {
+    display: block;
+    background: #2d3a2d;
+    color: #e6f2d9;
+    padding: 1rem 1.2rem;
+    border-radius: 18px;
+    font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    min-height: 60px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2), 0 6px 0 #1e2a1e;
+    margin-bottom: 1rem;
+}
+
+#orderControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+#orderControls button {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 2px solid #d0e8c5;
+    box-shadow: 0 4px 0 #b8d9b0;
+    color: #3c4d3a;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.08s ease;
+    min-width: 0;
+}
+
+#orderControls button:hover:not(:disabled) {
+    background: #f6fff0;
+    border-color: #58cc02;
+    transform: scale(1.02);
+}
+
+#orderControls button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #b8d9b0;
+}
+
+#orderControls button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#checkLines {
+    background: #58cc02;
+    color: #ffffff;
+    border-color: #46a302;
+    box-shadow: 0 4px 0 #2e7d00;
+}
+
+#checkLines:hover:not(:disabled) {
+    background: #6ee02e;
+}
+
+#orderSolution {
+    background: #eef9e7;
+    border: 2px dashed #b8d9b0;
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+    margin-top: 0.8rem;
+}
+
+#orderSolution h3 {
+    margin-top: 0;
+}
+
+#correctCode {
+    display: block;
+    background: #2d3a2d;
+    color: #e6f2d9;
+    padding: 1rem 1.2rem;
+    border-radius: 14px;
+    font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Сообщение */
+#message {
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    min-height: 1.6em;
+    color: #58cc02;
+    text-align: center;
+}
+
+#message.wrong {
+    color: #ff4b4b;
+}
+
+/* Кнопка "Следующий вопрос" */
+#nextButton {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 20px;
+    background: #58cc02;
+    color: #ffffff;
+    border: 2px solid #46a302;
+    box-shadow: 0 6px 0 #2e7d00, 0 8px 12px rgba(88, 204, 2, 0.3);
+    cursor: pointer;
+    transition: all 0.08s ease;
+}
+
+#nextButton:hover:not(:disabled) {
+    background: #6ee02e;
+    transform: scale(1.02);
+}
+
+#nextButton:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #2e7d00;
+}
+
+#nextButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #a0b89c;
+    border-color: #7f9a7a;
+    box-shadow: 0 4px 0 #7f8c7f;
+    transform: none;
+}
+
+/* Блок результата */
+#result {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+#resultTitle {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #58cc02;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 0 #e0f0d4;
+}
+
+#finalScore,
+#correctCount,
+#wrongCount {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #3c4d3a;
+    margin: 0.4rem 0;
+}
+
+#finalScore {
+    color: #58cc02;
+    font-size: 1.4rem;
+}
+
+#wrongCount {
+    color: #ff4b4b;
+}
+
+#saveMessage {
+    font-weight: 700;
+    color: #5f7a56;
+    margin: 0.8rem 0;
+    min-height: 1.4em;
+}
+
+#restartButton {
+    background: #58cc02;
+    color: #ffffff;
+    border: 2px solid #46a302;
+    box-shadow: 0 6px 0 #2e7d00, 0 8px 12px rgba(88, 204, 2, 0.3);
+    font-weight: 800;
+    font-size: 1.2rem;
+    padding: 16px 32px;
+    border-radius: 20px;
+    margin: 0.8rem auto;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.08s ease;
+}
+
+#restartButton:hover {
+    background: #6ee02e;
+    transform: scale(1.02);
+}
+
+#restartButton:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #2e7d00;
+}
+
+#reviewLink {
+    display: inline-block;
+    margin: 0.8rem auto;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #58cc02;
+    background: #eef9e7;
+    border: 2px solid #b8d9b0;
+    border-radius: 18px;
+    box-shadow: 0 5px 0 #a0c298;
+    text-decoration: none;
+    transition: all 0.08s ease;
+}
+
+#reviewLink:hover {
+    background: #ffffff;
+    border-color: #58cc02;
+    transform: scale(1.03);
+}
+
+#reviewLink:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #a0c298;
+}
+
+/* ================== АДАПТИВ ================== */
+@media (max-width: 900px) {
+    #app {
+        margin-left: 0;
+    }
+
+    .mascot-float {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 auto 1rem auto;
+        max-width: 720px;
+        width: 100%;
+        animation: none;
+        pointer-events: auto;
+    }
+
+    .mascot-avatar {
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+    }
+
+    .mascot-speech {
+        max-width: 280px;
+        text-align: left;
+        font-size: 0.95rem;
+        padding: 12px 16px;
+    }
+
+    .mascot-speech::before {
+        left: -12px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 14px solid #b8d9b0;
+        border-left: none;
+    }
+
+    .mascot-speech::after {
+        left: -8px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-right: 12px solid #ffffff;
+        border-left: none;
+    }
+}
+
+@media (max-width: 550px) {
+    #app,
+    .quiz-page main {
+        padding: 1.5rem 1rem;
+        border-radius: 24px;
+    }
+
+    h1 {
+        font-size: 2.6rem;
+    }
+
+    .quiz-page header h1 {
+        font-size: 1.8rem;
+    }
+
+    .quiz-page header a {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+
+    .block h2 {
+        font-size: 1.1rem;
+        padding: 0.2rem 1rem;
+    }
+
+    button {
+        padding: 12px 16px;
+        font-size: 1rem;
+        min-width: 80px;
+    }
+
+    #start-btn {
+        font-size: 1.1rem;
+        padding: 14px 24px;
+    }
+
+    .main-actions button {
+        min-width: 110px;
+    }
+
+    .profile-corner {
+        top: 16px;
+        right: 16px;
+    }
+
+    .profile-btn {
+        padding: 5px 5px 5px 14px;
+        gap: 8px;
+    }
+
+    .profile-label {
+        font-size: 0.8rem;
+    }
+
+    .profile-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .mascot-float {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .mascot-avatar {
+        width: 90px;
+        height: 90px;
+    }
+
+    .mascot-speech {
+        max-width: 100%;
+        text-align: center;
+        font-size: 0.9rem;
+        padding: 10px 14px;
+    }
+
+    .mascot-speech::before {
+        left: 50%;
+        top: -12px;
+        bottom: auto;
+        transform: translateX(-50%) rotate(90deg);
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 14px solid #b8d9b0;
+        border-left: none;
+    }
+
+    .mascot-speech::after {
+        left: 50%;
+        top: -8px;
+        bottom: auto;
+        transform: translateX(-50%) rotate(90deg);
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-right: 12px solid #ffffff;
+        border-left: none;
+    }
+
+    #answers {
+        grid-template-columns: 1fr;
+    }
+
+    #question {
+        font-size: 1.2rem;
+    }
+
+    #resultTitle {
+        font-size: 1.6rem;
+    }
+
+    #orderControls {
+        flex-direction: column;
+    }
+
+    #orderControls button {
+        width: 100%;
+    }
+}
+
+@keyframes subtlePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+#app::before {
+    content: "🐍";
+    position: relative;
+    display: block;
+    font-size: 1.8rem;
+    line-height: 1;
+    margin-bottom: -0.5rem;
+    opacity: 0.7;
+    transform: rotate(-5deg);
+}
+[hidden] {
+    display: none !important;
 }

@@ -3,10 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeLingo</title>
-    <link rel="stylesheet" href="style.css">
+    <title>CodeLingo · Duolingo style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
 </head>
 <body>
+ 
+    <!-- ===== Угловой блок профиля: одна кнопка (текст + круглая картинка) ===== -->
+    <div class="profile-corner">
+        <button class="profile-btn" id="profile-btn">
+            <span class="profile-label">Профиль</span>
+            <span class="profile-avatar">
+                <img src="photo8.jpg" alt="Аватар">
+            </span>
+        </button>
+    </div>
+
+    <!-- ===== Персонаж-помощник ===== -->
+    <div class="mascot-float" aria-hidden="true">
+          <div class="mascot-speech">
+            Привет! Я <span class="highlight">CodeLingo</span> 🦉<br>
+            Выбери тему и сложность — <span class="highlight">начнём учиться!</span>
+        </div>
+        <div class="mascot-avatar">
+            <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="110" rx="58" ry="62" fill="#58cc02"/>
+                <ellipse cx="100" cy="110" rx="52" ry="56" fill="#6ee02e"/>
+                <circle cx="100" cy="52" r="40" fill="#58cc02"/>
+                <circle cx="100" cy="52" r="36" fill="#6ee02e"/>
+                <path d="M72 22 L62 2 L88 16 Z" fill="#58cc02"/>
+                <path d="M128 22 L138 2 L112 16 Z" fill="#58cc02"/>
+                <path d="M75 24 L68 10 L88 18 Z" fill="#46a302"/>
+                <path d="M125 24 L132 10 L112 18 Z" fill="#46a302"/>
+                <circle cx="84" cy="48" r="14" fill="white"/>
+                <circle cx="116" cy="48" r="14" fill="white"/>
+                <circle cx="84" cy="48" r="8" fill="#1a2a1a"/>
+                <circle cx="116" cy="48" r="8" fill="#1a2a1a"/>
+                <circle cx="87" cy="45" r="3" fill="white"/>
+                <circle cx="119" cy="45" r="3" fill="white"/>
+                <path d="M96 58 L100 70 L104 58 Z" fill="#ffc800"/>
+                <path d="M97 58 L100 66 L103 58 Z" fill="#e6b000"/>
+                <ellipse cx="100" cy="118" rx="36" ry="30" fill="#eef9e7"/>
+                <ellipse cx="54" cy="100" rx="16" ry="28" fill="#46a302" transform="rotate(-10 54 100)"/>
+                <ellipse cx="146" cy="100" rx="16" ry="28" fill="#46a302" transform="rotate(10 146 100)"/>
+                <rect x="82" y="160" width="10" height="14" rx="4" fill="#ffc800"/>
+                <rect x="108" y="160" width="10" height="14" rx="4" fill="#ffc800"/>
+                <path d="M74 36 Q84 30 94 36" stroke="#2e7d00" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M106 36 Q116 30 126 36" stroke="#2e7d00" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M85 125 Q100 133 115 125" stroke="#b8d9b0" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M88 135 Q100 142 112 135" stroke="#b8d9b0" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M92 68 Q100 76 108 68" stroke="#2e7d00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- ===== Основной контейнер ===== -->
     <div id="app">
         <h1>CodeLingo</h1>
         <p class="subtitle">Тренажёр HTML, CSS, JS и C++</p>
@@ -32,8 +85,6 @@
 
         <div class="btn-row main-actions">
             <button id="start-btn" disabled>Начать тест</button>
-            <button id="records-btn">Рекорды</button>
-            <button id="profile-btn">Профиль</button>
         </div>
     </div>
 
