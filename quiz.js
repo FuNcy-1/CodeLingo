@@ -38,6 +38,82 @@ let correct = 0;
 let wrong = 0;
 let answered = false;
 
+const answers = document.getElementById("answers");
+const orderTask = document.getElementById("orderTask");
+const lineOptions = document.getElementById("lineOptions");
+const yourCode = document.getElementById("yourCode");
+const undoLine = document.getElementById("undoLine");
+const resetLines = document.getElementById("resetLines");
+const checkLines = document.getElementById("checkLines");
+const orderSolution = document.getElementById("orderSolution");
+const correctCode = document.getElementById("correctCode");
+
+function showOrderTask(item) {
+    // Перемешиваем копию, сохраняя исходный ответ в банке.
+    const lines = item.lines.slice();
+    for (let i = lines.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [lines[i], lines[j]] = [lines[j], lines[i]];
+    }
+    if (lines.every((line, i) => line === item.lines[i])) {
+        lines.push(lines.shift());
+    }
+
+    const selected = [];
+    lineOptions.replaceChildren();
+    orderSolution.hidden = true;
+    correctCode.textContent = "";
+
+    function updateCode() {
+        yourCode.textContent = selected.map(button => button.textContent).join("\n");
+        undoLine.disabled = answered || selected.length === 0;
+        resetLines.disabled = undoLine.disabled;
+        checkLines.disabled = answered || selected.length !== lines.length;
+    }
+
+    for (const line of lines) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "code-line";
+        const code = document.createElement("code");
+        code.textContent = line;
+        button.append(code);
+        button.onclick = function () {
+            if (answered || button.disabled) return;
+            button.disabled = true;
+            selected.push(button);
+            updateCode();
+        };
+        const row = document.createElement("div");
+        row.append(button);
+        lineOptions.append(row);
+    }
+
+    undoLine.onclick = function () {
+        if (answered || selected.length === 0) return;
+        selected.pop().disabled = false;
+        updateCode();
+    };
+
+    resetLines.onclick = function () {
+        if (answered) return;
+        for (const button of selected) button.disabled = false;
+        selected.length = 0;
+        updateCode();
+    };
+
+    checkLines.onclick = function () {
+        if (answered || selected.length !== lines.length) return;
+        const isCorrect = selected.every((button, i) => button.textContent === item.lines[i]);
+        correctCode.textContent = item.lines.join("\n");
+        orderSolution.hidden = false;
+        checkAnswer(item, isCorrect);
+        updateCode();
+        nextButton.focus();
+    };
+    updateCode();
+}
+
 function showQuestion() {
     const index = currentIndex;
     const item = testQuestions[index];
@@ -54,38 +130,55 @@ function showQuestion() {
     questionCode.textContent = item.code || "";
     codeBlock.hidden = !item.code;
 
+    const isOrder = item.type === "order";
+    answers.hidden = isOrder;
+    orderTask.hidden = !isOrder;
+    if (isOrder) {
+        showOrderTask(item);
+        return;
+    }
+
     for (let i = 0; i < buttons.length; i++) {
         buttons[i].textContent = item.answers[i];
         buttons[i].disabled = false;
         buttons[i].classList.remove("correct", "wrong");
         buttons[i].onclick = function () {
-            checkAnswer(item, i);
+            if (answered) return;
+            for (const button of buttons) button.disabled = true;
+            buttons[item.correct].classList.add("correct");
+            if (i !== item.correct) buttons[i].classList.add("wrong");
+            checkAnswer(item, i === item.correct);
         };
     }
 }
 
-function checkAnswer(item, answer) {
+function checkAnswer(item, isCorrect) {
     if (answered) {
         return;
     }
     answered = true;
 
-    for (const button of buttons) {
-        button.disabled = true;
-    }
-    buttons[item.correct].classList.add("correct");
-
-    if (answer === item.correct) {
+    if (isCorrect) {
         correct++;
         xp += reward;
         message.textContent = "Правильно! +" + reward + " XP.";
+        // Функцию достижения подключает участник №1 в storage.js (#32).
+        if (item.type === "order" && typeof saveCodeBuilder === "function") {
+            try {
+                saveCodeBuilder();
+            } catch (error) {
+                message.textContent += " Не удалось сохранить достижение.";
+                console.error(error);
+            }
+        }
     } else {
         wrong++;
         // Списываем только те очки, которые уже есть.
         const lost = Math.min(xp, penalty);
         xp -= lost;
-        buttons[answer].classList.add("wrong");
-        message.textContent = "Неправильно. Правильный ответ: " + item.answers[item.correct] + ".";
+        message.textContent = item.type === "order"
+            ? "Неправильный порядок строк."
+            : "Неправильно. Правильный ответ: " + item.answers[item.correct] + ".";
         if (lost > 0) {
             message.textContent += " −" + lost + " XP.";
         }
@@ -118,7 +211,8 @@ function nextQuestion() {
 
     if (currentIndex < testQuestions.length) {
         showQuestion();
-        buttons[0].focus();
+        if (orderTask.hidden) buttons[0].focus();
+        else lineOptions.querySelector("button").focus();
     } else {
         showResult();
     }
