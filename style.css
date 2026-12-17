@@ -1,6 +1,3 @@
-/* ========== D U O L I N G O   S T Y L E   (единый style.css) ========== */
-/* Классы .selected и .hidden сохранены — логика app.js и quiz.js работает */
-
 * {
     box-sizing: border-box;
 }
@@ -20,9 +17,6 @@ body {
     text-align: center;
 }
 
-/* ================== ГЛАВНАЯ ================== */
-
-/* ----- Угловой блок профиля ----- */
 .profile-corner {
     position: fixed;
     top: 24px;
