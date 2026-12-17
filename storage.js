@@ -77,3 +77,41 @@ function clearProgress() {
         .filter(key => key.startsWith("best_"))
         .forEach(key => localStorage.removeItem(key));
 }
+
+function saveName(name) {
+    localStorage.setItem("username", name);
+}
+
+function getName() {
+    return localStorage.getItem("username") || "";
+}
+
+const ACHIEVEMENTS = [
+    { id: "first_step",   title: "Первый шаг",   description: "Пройти первый тест" },
+    { id: "sniper",       title: "Снайпер",      description: "Точность 100% (минимум 5 ответов)" },
+    { id: "student",      title: "Ученик",       description: "Пройти 5 тестов" },
+    { id: "programmer",   title: "Программист",  description: "Набрать 100 XP" },
+    { id: "expert",       title: "Эксперт",      description: "Набрать 500 XP" }
+];
+
+function checkAchievements() {
+    var s = getStats();
+    var earned = JSON.parse(localStorage.getItem("achievements")) || [];
+
+    if (s.tests >= 1 && earned.indexOf("first_step") === -1) earned.push("first_step");
+    if (s.correct >= 5 && s.accuracy === 100 && earned.indexOf("sniper") === -1) earned.push("sniper");
+    if (s.tests >= 5 && earned.indexOf("student") === -1) earned.push("student");
+    if (s.xp >= 100 && earned.indexOf("programmer") === -1) earned.push("programmer");
+    if (s.xp >= 500 && earned.indexOf("expert") === -1) earned.push("expert");
+
+    localStorage.setItem("achievements", JSON.stringify(earned));
+    return earned;
+}
+
+function getAchievements() {
+    return JSON.parse(localStorage.getItem("achievements")) || [];
+}
+
+function getAllAchievements() {
+    return ACHIEVEMENTS;
+}
