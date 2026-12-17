@@ -22,6 +22,8 @@ function matchesTopic(item) {
 }
 
 const question = document.getElementById("question");
+const hintBlock = document.getElementById("hintBlock");
+const hintText = document.getElementById("hintText");
 const codeBlock = document.getElementById("codeBlock");
 const questionCode = document.getElementById("questionCode");
 const questionNumber = document.getElementById("questionNumber");
@@ -184,6 +186,12 @@ function showOrderTask(item) {
     updateCode();
 }
 
+function showHint(hint) {
+    hintBlock.open = false;
+    hintBlock.hidden = !hint;
+    hintText.textContent = hint || "";
+}
+
 function showQuestion() {
     const index = currentIndex;
     const item = testQuestions[index];
@@ -196,6 +204,7 @@ function showQuestion() {
     questionNumber.textContent = "Вопрос " + (index + 1) + " из " + testQuestions.length;
     if (isReview) questionNumber.textContent += " · " + topicNames[item.topic];
     question.textContent = item.question;
+    showHint(item.hint);
 
     // Выводим даже HTML-теги как текст. Для обычного вопроса скрываем блок.
     questionCode.textContent = item.code || "";
@@ -264,6 +273,7 @@ function checkAnswer(item, isCorrect) {
         return;
     }
     answered = true;
+    showHint("");
 
     if (isCorrect) {
         correct++;
