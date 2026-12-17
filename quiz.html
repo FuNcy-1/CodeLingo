@@ -46,6 +46,12 @@
                 <button type="button" disabled></button>
             </div>
 
+            <form id="inputTask" hidden>
+                <label for="answerInput">Твой ответ</label>
+                <input id="answerInput" type="text" autocomplete="off" spellcheck="false" required>
+                <button id="checkInput" type="submit" disabled>Проверить</button>
+            </form>
+
             <section id="orderTask" hidden aria-labelledby="question">
                 <p>Нажимай на строки в нужном порядке.</p>
                 <div id="lineOptions"></div>
