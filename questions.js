@@ -745,5 +745,126 @@ const questions = [
         code: "int x = 5;\nint& y = x;\ny *= 3;\nstd::cout << x + y;",
         answer: "30",
         explanation: "Ссылка y обозначает ту же переменную, что и x. После умножения складываются 15 и 15."
+    },
+    // В заданиях multiple correct содержит индексы всех верных вариантов.
+    {
+        id: 73,
+        topic: "html",
+        difficulty: "easy",
+        type: "multiple",
+        question: "Какие теги создают заголовки разделов страницы?",
+        answers: ["<h1>", "<p>", "<h3>", "<title>"],
+        correct: [0, 2],
+        explanation: "Заголовки разделов обозначаются тегами от h1 до h6. title задаёт название документа."
+    },
+    {
+        id: 74,
+        topic: "html",
+        difficulty: "medium",
+        type: "multiple",
+        question: "Какие элементы создают списки?",
+        answers: ["<li>", "<ol>", "<ul>", "<dl>"],
+        correct: [1, 2, 3],
+        explanation: "ol и ul создают нумерованные и маркированные списки, dl — список описаний. li обозначает пункт."
+    },
+    {
+        id: 75,
+        topic: "html",
+        difficulty: "hard",
+        type: "multiple",
+        question: "Какие элементы HTML не имеют закрывающего тега?",
+        answers: ["<img>", "<br>", "<script>", "<input>"],
+        correct: [0, 1, 3],
+        explanation: "img, br и input — пустые элементы HTML. Для script нужен закрывающий тег."
+    },
+    {
+        id: 76,
+        topic: "css",
+        difficulty: "easy",
+        type: "multiple",
+        question: "Какие свойства задают цвет текста или фона?",
+        answers: ["margin", "color", "padding", "background-color"],
+        correct: [1, 3],
+        explanation: "color задаёт цвет текста, а background-color — цвет фона."
+    },
+    {
+        id: 77,
+        topic: "css",
+        difficulty: "medium",
+        type: "multiple",
+        question: "Какие значения display включают Flexbox?",
+        answers: ["flex", "grid", "inline-flex", "inline-block"],
+        correct: [0, 2],
+        explanation: "flex и inline-flex создают flex-контейнер."
+    },
+    {
+        id: 78,
+        topic: "css",
+        difficulty: "hard",
+        type: "multiple",
+        question: "Какие селекторы имеют такую же специфичность, как .card?",
+        answers: ["#card", "[disabled]", ":hover", ":where(.card)"],
+        correct: [1, 2],
+        explanation: "Селектор атрибута и псевдокласс :hover имеют вес одного класса. У :where() вес нулевой."
+    },
+    {
+        id: 79,
+        topic: "js",
+        difficulty: "easy",
+        type: "multiple",
+        question: "Какие ключевые слова объявляют переменные в JavaScript?",
+        answers: ["let", "int", "const", "var"],
+        correct: [0, 2, 3],
+        explanation: "let и var объявляют переменные, а const создаёт привязку, которой нельзя присвоить новое значение."
+    },
+    {
+        id: 80,
+        topic: "js",
+        difficulty: "medium",
+        type: "multiple",
+        question: "Какие методы изменяют исходный массив?",
+        answers: ["map()", "push()", "slice()", "pop()"],
+        correct: [1, 3],
+        explanation: "push добавляет элементы в конец массива, а pop удаляет последний элемент."
+    },
+    {
+        id: 81,
+        topic: "js",
+        difficulty: "hard",
+        type: "multiple",
+        question: "Какие выражения возвращают true в JavaScript?",
+        answers: ["NaN === NaN", "0 === -0", "null === undefined", "Number.isNaN(NaN)"],
+        correct: [1, 3],
+        explanation: "Строгое сравнение считает нули равными. Number.isNaN распознаёт NaN, хотя NaN не равен самому себе."
+    },
+    {
+        id: 82,
+        topic: "cpp",
+        difficulty: "easy",
+        type: "multiple",
+        question: "Какие типы встроены в C++?",
+        answers: ["int", "std::string", "double", "bool"],
+        correct: [0, 2, 3],
+        explanation: "int, double и bool встроены в язык. std::string определён в стандартной библиотеке."
+    },
+    {
+        id: 83,
+        topic: "cpp",
+        difficulty: "medium",
+        type: "multiple",
+        question: "Какие операторы увеличат int x на 1, если изначально x равен 5? Рассмотри каждый вариант отдельно.",
+        answers: ["x + 1;", "++x;", "x += 1;", "x == 6;"],
+        correct: [1, 2],
+        explanation: "Инкремент и составное присваивание изменяют x. Сложение и сравнение сами по себе значение не сохраняют."
+    },
+    {
+        id: 84,
+        topic: "cpp",
+        difficulty: "hard",
+        type: "multiple",
+        question: "Какие объявления позволяют менять x через p, если int x = 5?",
+        answers: ["int& p = x;", "const int& p = x;", "int* p = &x;", "int p = x;"],
+        correct: [0, 2],
+        explanation: "Через ссылку можно присвоить значение p, а через указатель — записать его в *p. Копия хранится отдельно."
     }
 ];
