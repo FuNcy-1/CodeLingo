@@ -1,48 +1,68 @@
-// Выбор темы
+
+// Выбор темы и сложности
 let selectedTopic = null;
 let selectedDifficulty = null;
+
+const topicButtons = document.querySelectorAll(".topic-btn");
+const difficultyButtons = document.querySelectorAll(".diff-btn");
 const startButton = document.getElementById("start-btn");
+const recordsButton = document.getElementById("records-btn");
 
-startButton.disabled = true;
-
+// Проверяем, выбраны ли оба параметра
 function updateStartButton() {
-    startButton.disabled =
-        !selectedTopic || !selectedDifficulty;
+    startButton.disabled = !(selectedTopic && selectedDifficulty);
 }
 
-document.querySelectorAll(".topic-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        document.querySelectorAll(".topic-btn").forEach(function (b) {
-            b.classList.remove("selected");
+// Выбор темы
+topicButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        topicButtons.forEach(function (item) {
+            item.classList.remove("selected");
         });
-        btn.classList.add("selected");
-        selectedTopic = btn.dataset.topic;
+
+        button.classList.add("selected");
+        selectedTopic = button.dataset.topic;
+
         updateStartButton();
     });
 });
 
 // Выбор сложности
-document.querySelectorAll(".diff-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        document.querySelectorAll(".diff-btn").forEach(function (b) {
-            b.classList.remove("selected");
+difficultyButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        difficultyButtons.forEach(function (item) {
+            item.classList.remove("selected");
         });
-        btn.classList.add("selected");
-        selectedDifficulty = btn.dataset.difficulty;
+
+        button.classList.add("selected");
+        selectedDifficulty = button.dataset.difficulty;
+
         updateStartButton();
     });
 });
 
-// Старт теста
-document.getElementById("start-btn").addEventListener("click", function () {
+// Запуск викторины
+startButton.addEventListener("click", function () {
     if (!selectedTopic || !selectedDifficulty) {
-        alert("Сначала выбери тему и сложность!");
         return;
     }
-    window.location.href = "quiz.html?topic=" + selectedTopic + "&difficulty=" + selectedDifficulty;
+
+    const params = new URLSearchParams({
+        topic: selectedTopic,
+        difficulty: selectedDifficulty
+    });
+
+    window.location.href = "quiz.html?" + params.toString();
 });
 
 // Переход на страницу рекордов
-document.getElementById("records-btn").addEventListener("click", function () {
+recordsButton.addEventListener("click", function () {
     window.location.href = "records.html";
+});
+
+// Начальное состояние кнопки
+updateStartButton();
+
+document.getElementById("profile-btn").addEventListener("click", function () {
+    window.location.href = "profile.html";
 });

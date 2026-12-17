@@ -69,3 +69,13 @@ button.selected {
 .hidden {
     display: none;
 }
+
+#start-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#start-btn:disabled:hover {
+    opacity: 0.5;
+}
