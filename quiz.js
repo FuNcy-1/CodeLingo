@@ -3,13 +3,22 @@ const params = new URLSearchParams(window.location.search);
 const topic = params.get("topic");
 const difficulty = params.get("difficulty");
 
-// Отбираем вопросы, которые подходят по обоим параметрам.
-const testQuestions = [];
+const isReview = params.get("mode") === "mistakes";
+const topicNames = { html: "HTML", css: "CSS", js: "JavaScript", cpp: "C++" };
+const reviewTopic = document.getElementById("reviewTopic");
+const reviewStatus = document.getElementById("reviewStatus");
+let testQuestions = [];
+let fixedCount = 0;
 
-for (const item of questions) {
-    if (item.topic === topic && item.difficulty === difficulty) {
-        testQuestions.push(item);
-    }
+// Список на время тренировки фиксирован, чтобы удаление ошибки не пропускало следующий вопрос.
+function savedQuestions() {
+    const ids = getMistakes();
+    if (!Array.isArray(ids)) throw new Error("Повреждён список ошибок");
+    return questions.filter(item => ids.includes(item.id));
+}
+
+function matchesTopic(item) {
+    return !topic || item.topic === topic;
 }
 
 const question = document.getElementById("question");
@@ -29,7 +38,7 @@ const restartButton = document.getElementById("restartButton");
 const saveMessage = document.getElementById("saveMessage");
 
 const rewards = { easy: 10, medium: 20, hard: 30 };
-const reward = rewards[difficulty];
+const reward = isReview ? 0 : rewards[difficulty];
 const penalty = reward / 2;
 
 let currentIndex = 0;
@@ -124,6 +133,7 @@ function showQuestion() {
     message.textContent = "";
     score.textContent = "XP: " + xp;
     questionNumber.textContent = "Вопрос " + (index + 1) + " из " + testQuestions.length;
+    if (isReview) questionNumber.textContent += " · " + topicNames[item.topic];
     question.textContent = item.question;
 
     // Выводим даже HTML-теги как текст. Для обычного вопроса скрываем блок.
@@ -152,6 +162,26 @@ function showQuestion() {
     }
 }
 
+function fixMistake(id) {
+    try {
+        removeMistake(id);
+        fixedCount++;
+        message.textContent = "Правильно! Ошибка исправлена.";
+    } catch (error) {
+        message.textContent = "Ответ верный, но удалить ошибку не удалось. Попробуй ещё раз позже.";
+        return;
+    }
+
+    // Поддержка достижения за пять разных исправленных вопросов (#32).
+    if (typeof saveFixedMistake === "function") {
+        try {
+            saveFixedMistake(id);
+        } catch (error) {
+            message.textContent += " Не удалось сохранить достижение.";
+        }
+    }
+}
+
 function checkAnswer(item, isCorrect) {
     if (answered) {
         return;
@@ -160,8 +190,12 @@ function checkAnswer(item, isCorrect) {
 
     if (isCorrect) {
         correct++;
-        xp += reward;
-        message.textContent = "Правильно! +" + reward + " XP.";
+        if (isReview) {
+            fixMistake(item.id);
+        } else {
+            xp += reward;
+            message.textContent = "Правильно! +" + reward + " XP.";
+        }
         // Функцию достижения подключает участник №1 в storage.js (#32).
         if (item.type === "order" && typeof saveCodeBuilder === "function") {
             try {
@@ -183,11 +217,15 @@ function checkAnswer(item, isCorrect) {
             message.textContent += " −" + lost + " XP.";
         }
 
-        try {
-            saveMistake(item.id);
-        } catch (error) {
-            message.textContent += " Не удалось сохранить ошибку в браузере.";
-            console.error(error);
+        if (isReview) {
+            message.textContent += " Вопрос остался на повторение.";
+        } else {
+            try {
+                saveMistake(item.id);
+            } catch (error) {
+                message.textContent += " Не удалось сохранить ошибку в браузере.";
+                console.error(error);
+            }
         }
     }
 
@@ -221,6 +259,26 @@ function nextQuestion() {
 function showResult() {
     quiz.hidden = true;
     result.hidden = false;
+    if (isReview) {
+        document.getElementById("resultTitle").textContent = "Тренировка завершена!";
+        document.getElementById("finalScore").textContent = "Исправлено за тренировку: " + fixedCount;
+        const remaining = document.getElementById("correctCount");
+        const total = document.getElementById("wrongCount");
+        try {
+            const all = savedQuestions();
+            const count = all.filter(matchesTopic).length;
+            remaining.textContent = topic ? "Осталось по выбранной теме: " + count : "";
+            total.textContent = "Осталось по всем темам: " + all.length;
+            restartButton.hidden = count === 0;
+        } catch (error) {
+            remaining.textContent = "Не удалось загрузить список ошибок.";
+            total.textContent = "";
+        }
+        if (restartButton.hidden) reviewTopic.focus();
+        else restartButton.focus();
+        return;
+    }
+
     document.getElementById("finalScore").textContent = "За тест: " + xp + " XP";
     document.getElementById("correctCount").textContent = "Правильных ответов: " + correct;
     document.getElementById("wrongCount").textContent = "Неправильных ответов: " + wrong;
@@ -236,6 +294,26 @@ function showResult() {
 }
 
 function startQuiz() {
+    if (isReview) {
+        fixedCount = 0;
+        result.hidden = true;
+        quiz.hidden = true;
+        reviewStatus.textContent = "";
+        try {
+            const all = savedQuestions();
+            testQuestions = all.filter(matchesTopic);
+            if (testQuestions.length === 0) {
+                reviewStatus.textContent = all.length === 0
+                    ? "Ошибок для повторения нет. Можно пройти новый тест!"
+                    : "По этой теме ошибок нет. Выбери другую тему или все темы.";
+                return;
+            }
+        } catch (error) {
+            reviewStatus.textContent = "Не удалось загрузить ошибки. Проверь доступ к хранилищу браузера.";
+            return;
+        }
+    }
+
     currentIndex = 0;
     xp = 0;
     correct = 0;
@@ -248,14 +326,26 @@ function startQuiz() {
     showQuestion();
 }
 
-if (testQuestions.length > 0) {
-    nextButton.onclick = nextQuestion;
-    restartButton.onclick = startQuiz;
+nextButton.onclick = nextQuestion;
+restartButton.onclick = startQuiz;
+
+if (isReview) {
+    document.title = "Работа над ошибками — CodeLingo";
+    document.getElementById("reviewPanel").hidden = false;
+    document.getElementById("reviewLink").hidden = true;
+    reviewTopic.value = topic || "";
+    score.hidden = true;
+    restartButton.textContent = "Повторить оставшиеся";
     startQuiz();
 } else {
-    question.textContent = "Вопросы не найдены";
-    document.getElementById("answers").hidden = true;
-    nextButton.hidden = true;
-    score.hidden = true;
-    progress.hidden = true;
+    testQuestions = questions.filter(item => item.topic === topic && item.difficulty === difficulty);
+    if (testQuestions.length > 0) {
+        startQuiz();
+    } else {
+        question.textContent = "Вопросы не найдены";
+        answers.hidden = true;
+        nextButton.hidden = true;
+        score.hidden = true;
+        progress.hidden = true;
+    }
 }
