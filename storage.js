@@ -20,6 +20,7 @@ function saveResult(topic, difficulty, correct, wrong, xp) {
     }
 
     saveAttempt(topic, difficulty, correct, wrong, xp);
+    saveLastAttempt(topic, difficulty);
 }
 
 // Сохранение ошибочного вопроса по id
@@ -72,7 +73,8 @@ function clearProgress() {
         "lastDifficulty",
         "mistakes",
         "attempts",
-        "weeklyGoal"
+        "weeklyGoal",
+        "lastTopic"
     ];
 
     keys.forEach(key => localStorage.removeItem(key));
@@ -174,4 +176,20 @@ function getWeeklyAttempts() {
 
 function getWeeklyProgress() {
     return getWeeklyAttempts().length;
+}
+
+// быстрый повтор
+
+function saveLastAttempt(topic, difficulty) {
+    localStorage.setItem("lastTopic", topic);
+    localStorage.setItem("lastDifficulty", difficulty);
+}
+
+function getLastAttempt() {
+    var topic = localStorage.getItem("lastTopic");
+    var difficulty = localStorage.getItem("lastDifficulty");
+    if (topic && difficulty) {
+        return { topic: topic, difficulty: difficulty };
+    }
+    return null;
 }
