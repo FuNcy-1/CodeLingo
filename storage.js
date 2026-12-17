@@ -7,14 +7,12 @@ function addNum(key, delta) {
 }
 
 // Сохранение результата теста
-// Вызывается в конце викторины: saveResult("html", "easy", 4, 1, 35)
 function saveResult(topic, difficulty, correct, wrong, xp) {
     addNum("xp", xp);
     addNum("tests", 1);
     addNum("correct", correct);
     addNum("wrong", wrong);
-    localStorage.setItem("lastDifficulty", difficulty);
-    var bestKey = "best_" + topic;
+    const bestKey = "best_" + topic;
     if (xp > getNum(bestKey)) {
         localStorage.setItem(bestKey, String(xp));
     }
@@ -25,38 +23,47 @@ function saveResult(topic, difficulty, correct, wrong, xp) {
 
 // Сохранение ошибочного вопроса по id
 function saveMistake(id) {
-    var list = getMistakes();
-    if (list.indexOf(id) === -1) {
+    const list = getMistakes();
+    if (!list.includes(id)) {
         list.push(id);
         localStorage.setItem("mistakes", JSON.stringify(list));
     }
 }
 
 function removeMistake(id) {
-    var list = getMistakes().filter(function (x) { return x !== id; });
+    const list = getMistakes().filter(item => item !== id);
     localStorage.setItem("mistakes", JSON.stringify(list));
 }
 
-function getMistakes() {
+function readList(key) {
     try {
-        return JSON.parse(localStorage.getItem("mistakes")) || [];
+        const list = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(list) ? list : [];
     } catch {
         return [];
     }
 }
 
+function getMistakes() {
+    return readList("mistakes");
+}
+
+function getAttempts() {
+    return readList("attempts");
+}
+
 function getStats() {
-    var xp = getNum("xp");
-    var c = getNum("correct");
-    var w = getNum("wrong");
-    var total = c + w;
+    const xp = getNum("xp");
+    const correct = getNum("correct");
+    const wrong = getNum("wrong");
+    const total = correct + wrong;
     return {
-        xp: xp,
+        xp,
         level: Math.floor(xp / 100) + 1,
         tests: getNum("tests"),
-        correct: c,
-        wrong: w,
-        accuracy: total > 0 ? Math.round(c / total * 100) : 0
+        correct,
+        wrong,
+        accuracy: total > 0 ? Math.round(correct / total * 100) : 0
     };
 }
 
@@ -101,95 +108,56 @@ const ACHIEVEMENTS = [
 ];
 
 function checkAchievements() {
-    var s = getStats();
-    var earned = JSON.parse(localStorage.getItem("achievements")) || [];
+    const stats = getStats();
+    const earned = new Set(readList("achievements"));
 
-    if (s.tests >= 1 && earned.indexOf("first_step") === -1) earned.push("first_step");
-    if (s.correct >= 5 && s.accuracy === 100 && earned.indexOf("sniper") === -1) earned.push("sniper");
-    if (s.tests >= 5 && earned.indexOf("student") === -1) earned.push("student");
-    if (s.xp >= 100 && earned.indexOf("programmer") === -1) earned.push("programmer");
-    if (s.xp >= 500 && earned.indexOf("expert") === -1) earned.push("expert");
+    if (stats.tests >= 1) earned.add("first_step");
+    if (stats.correct >= 5 && stats.accuracy === 100) earned.add("sniper");
+    if (stats.tests >= 5) earned.add("student");
+    if (stats.xp >= 100) earned.add("programmer");
+    if (stats.xp >= 500) earned.add("expert");
 
-    localStorage.setItem("achievements", JSON.stringify(earned));
-    return earned;
+    const ids = [...earned];
+    localStorage.setItem("achievements", JSON.stringify(ids));
+    return ids;
 }
 
-function getAchievements() {
-    return JSON.parse(localStorage.getItem("achievements")) || [];
-}
-
-function getAllAchievements() {
-    return ACHIEVEMENTS;
-}
-
+// Храним только 10 последних попыток.
 function saveAttempt(topic, difficulty, correct, wrong, xp) {
-    var attempts = getAttempts();
-    attempts.unshift({
-        date: new Date().toISOString(),
-        topic: topic,
-        difficulty: difficulty,
-        correct: correct,
-        wrong: wrong,
-        xp: xp
-    });
-    // Храним только 10 последних
-    if (attempts.length > 10) {
-        attempts = attempts.slice(0, 10);
-    }
-    localStorage.setItem("attempts", JSON.stringify(attempts));
+    const attempts = getAttempts();
+    attempts.unshift({ date: new Date().toISOString(), topic, difficulty, correct, wrong, xp });
+    localStorage.setItem("attempts", JSON.stringify(attempts.slice(0, 10)));
 }
 
-function getAttempts() {
-    try {
-        return JSON.parse(localStorage.getItem("attempts")) || [];
-    } catch {
-        return [];
-    }
-}
-
-// недельная цель
-
+// Недельная цель
 function saveWeeklyGoal(goal) {
     localStorage.setItem("weeklyGoal", String(goal));
 }
 
 function getWeeklyGoal() {
-    return Number(localStorage.getItem("weeklyGoal")) || 5;
-}
-
-function getMondayOfCurrentWeek() {
-    var now = new Date();
-    var day = now.getDay(); // 0 = воскресенье
-    var diff = now.getDate() - day + (day === 0 ? -6 : 1);
-    var monday = new Date(now.setDate(diff));
-    monday.setHours(0, 0, 0, 0);
-    return monday.toISOString();
-}
-
-function getWeeklyAttempts() {
-    var attempts = getAttempts();
-    var monday = getMondayOfCurrentWeek();
-    return attempts.filter(function (a) {
-        return a.date >= monday;
-    });
+    return getNum("weeklyGoal") || 5;
 }
 
 function getWeeklyProgress() {
-    return getWeeklyAttempts().length;
+    const monday = new Date();
+    const day = monday.getDay() || 7;
+    monday.setDate(monday.getDate() - day + 1);
+    monday.setHours(0, 0, 0, 0);
+    const start = monday.toISOString();
+    return getAttempts().filter(attempt => attempt.date >= start).length;
 }
 
-// быстрый повтор
-
+// Быстрый повтор
 function saveLastAttempt(topic, difficulty) {
     localStorage.setItem("lastTopic", topic);
     localStorage.setItem("lastDifficulty", difficulty);
 }
 
 function getLastAttempt() {
-    var topic = localStorage.getItem("lastTopic");
-    var difficulty = localStorage.getItem("lastDifficulty");
+    const topic = localStorage.getItem("lastTopic");
+    const difficulty = localStorage.getItem("lastDifficulty");
     if (topic && difficulty) {
-        return { topic: topic, difficulty: difficulty };
+        return { topic, difficulty };
     }
     return null;
 }
