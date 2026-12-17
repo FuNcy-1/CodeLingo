@@ -626,5 +626,124 @@ const questions = [
             "std::cout << x;"
         ],
         explanation: "Указатель p хранит адрес x. Операция *p += 3 изменяет x, поэтому выводится 8."
+    },
+    // Задания с вводом ответа
+    {
+        id: 61,
+        topic: "html",
+        difficulty: "easy",
+        type: "input",
+        question: "Какой символ ставят перед именем тега в закрывающем теге HTML?",
+        answer: "/",
+        explanation: "Например, абзац закрывается тегом </p>."
+    },
+    {
+        id: 62,
+        topic: "html",
+        difficulty: "medium",
+        type: "input",
+        question: "Сколько пунктов в этом списке?",
+        code: "<ul><li>Чай</li><li>Кофе</li><li>Сок</li></ul>",
+        answer: "3",
+        explanation: "Каждый элемент li задаёт один пункт списка."
+    },
+    {
+        id: 63,
+        topic: "html",
+        difficulty: "hard",
+        type: "input",
+        question: "Сколько столбцов занимает первая строка таблицы?",
+        code: "<tr><td colspan=\"3\">A</td><td>B</td></tr>",
+        answer: "4",
+        explanation: "Ячейка A занимает три столбца, а B ещё один."
+    },
+    {
+        id: 64,
+        topic: "css",
+        difficulty: "easy",
+        type: "input",
+        question: "Какой символ ставят перед именем класса в CSS-селекторе?",
+        answer: ".",
+        explanation: "Например, .card выбирает элементы класса card."
+    },
+    {
+        id: 65,
+        topic: "css",
+        difficulty: "medium",
+        type: "input",
+        question: "Чему равен левый отступ в пикселях? Введи число.",
+        code: "p { margin: 4px 8px 12px 16px; }",
+        answer: "16",
+        explanation: "Значения идут по часовой стрелке, начиная с верхнего отступа."
+    },
+    {
+        id: 66,
+        topic: "css",
+        difficulty: "hard",
+        type: "input",
+        question: "Какова ширина блока с рамкой в пикселях? Введи число.",
+        code: "div { box-sizing: content-box; width: 100px; padding: 8px; border: 2px solid; }",
+        answer: "120",
+        explanation: "К ширине содержимого прибавляем по 8 пикселей отступа и по 2 пикселя рамки с каждой стороны."
+    },
+    {
+        id: 67,
+        topic: "js",
+        difficulty: "easy",
+        type: "input",
+        question: "Что выведет код?",
+        code: "console.log(2 + 3 * 4);",
+        answer: "14",
+        explanation: "Сначала выполняется умножение 3 на 4, затем прибавляется 2."
+    },
+    {
+        id: 68,
+        topic: "js",
+        difficulty: "medium",
+        type: "input",
+        question: "Что выведет код?",
+        code: "const a = [5, 8, 2];\nconsole.log(a[1] - a[2]);",
+        answer: "6",
+        explanation: "Индексация начинается с нуля. Из 8 вычитаем 2."
+    },
+    {
+        id: 69,
+        topic: "js",
+        difficulty: "hard",
+        type: "input",
+        question: "Что выведет код?",
+        code: "let x = 1;\nfor (let i = 0; i < 3; i++) {\n    x = x * 2 + 1;\n}\nconsole.log(x);",
+        answer: "15",
+        explanation: "После каждой итерации x принимает значения 3, 7 и 15."
+    },
+    {
+        id: 70,
+        topic: "cpp",
+        difficulty: "easy",
+        type: "input",
+        question: "Что выведет код?",
+        code: "std::cout << 17 % 5;",
+        answer: "2",
+        explanation: "При делении 17 на 5 остаток равен 2."
+    },
+    {
+        id: 71,
+        topic: "cpp",
+        difficulty: "medium",
+        type: "input",
+        question: "Что выведет код?",
+        code: "int a = 9;\nstd::cout << a / 2;",
+        answer: "4",
+        explanation: "При делении двух целых чисел дробная часть отбрасывается."
+    },
+    {
+        id: 72,
+        topic: "cpp",
+        difficulty: "hard",
+        type: "input",
+        question: "Что выведет код?",
+        code: "int x = 5;\nint& y = x;\ny *= 3;\nstd::cout << x + y;",
+        answer: "30",
+        explanation: "Ссылка y обозначает ту же переменную, что и x. После умножения складываются 15 и 15."
     }
 ];
