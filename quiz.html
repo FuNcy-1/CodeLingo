@@ -28,6 +28,22 @@
                 <button type="button" disabled></button>
             </div>
 
+            <section id="orderTask" hidden aria-labelledby="question">
+                <p>Нажимай на строки в нужном порядке.</p>
+                <div id="lineOptions"></div>
+                <h3>Твой код</h3>
+                <pre aria-live="polite"><code id="yourCode"></code></pre>
+                <div id="orderControls">
+                    <button type="button" id="undoLine" disabled>Отменить последнее действие</button>
+                    <button type="button" id="resetLines" disabled>Начать заново</button>
+                    <button type="button" id="checkLines" disabled>Проверить</button>
+                </div>
+                <div id="orderSolution" hidden>
+                    <h3>Правильный порядок</h3>
+                    <pre><code id="correctCode"></code></pre>
+                </div>
+            </section>
+
             <p id="message" role="status"></p>
             <button type="button" id="nextButton" disabled>Следующий вопрос</button>
         </section>

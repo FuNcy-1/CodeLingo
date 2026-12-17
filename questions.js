@@ -449,5 +449,182 @@ const questions = [
         answers: ["6", "12", "14", "16"],
         correct: 1,
         explanation: "Первый цикл изменяет копии элементов. Во втором цикле x является ссылкой, поэтому элементы становятся равны 4 и 8."
+    },
+
+    // В заданиях на сборку строки хранятся в правильном порядке.
+    {
+        id: 49,
+        topic: "html",
+        difficulty: "easy",
+        type: "order",
+        question: "Собери список. Сначала HTML, затем CSS.",
+        lines: [
+            "<ul>",
+            "  <li>HTML</li>",
+            "  <li>CSS</li>",
+            "</ul>"
+        ],
+        explanation: "Элементы li располагаются внутри ul в том порядке, в котором их нужно показать."
+    },
+    {
+        id: 50,
+        topic: "html",
+        difficulty: "medium",
+        type: "order",
+        question: "Собери ссылку на главную. Внутри ссылки выдели слово «Домой» тегом strong.",
+        lines: [
+            "<a href=\"index.html\">",
+            "  <strong>",
+            "    Домой",
+            "  </strong>",
+            "</a>"
+        ],
+        explanation: "Вложенный элемент strong закрывается раньше внешней ссылки."
+    },
+    {
+        id: 51,
+        topic: "html",
+        difficulty: "hard",
+        type: "order",
+        question: "Собери таблицу из одной строки. Сначала заголовок «Язык», затем значение HTML.",
+        lines: [
+            "<table>",
+            "  <tr>",
+            "    <th>Язык</th>",
+            "    <td>HTML</td>",
+            "  </tr>",
+            "</table>"
+        ],
+        explanation: "Внутри строки tr сначала идёт ячейка заголовка th, затем ячейка данных td."
+    },
+    {
+        id: 52,
+        topic: "css",
+        difficulty: "easy",
+        type: "order",
+        question: "Задай классу title синий цвет текста.",
+        lines: [
+            ".title {",
+            "  color: blue;",
+            "}"
+        ],
+        explanation: "Точка обозначает класс. Внутри фигурных скобок свойство color задаёт цвет текста."
+    },
+    {
+        id: 53,
+        topic: "css",
+        difficulty: "medium",
+        type: "order",
+        question: "Задай классу card отступы сверху 4px, по бокам 8px и снизу 12px одной записью padding.",
+        lines: [
+            ".card {",
+            "  padding:",
+            "    4px",
+            "    8px",
+            "    12px;",
+            "}"
+        ],
+        explanation: "В записи из трёх значений первое задаёт верх, второе обе стороны, третье низ."
+    },
+    {
+        id: 54,
+        topic: "css",
+        difficulty: "hard",
+        type: "order",
+        question: "При ширине экрана до 600px включительно скрой элемент с классом menu.",
+        lines: [
+            "@media (max-width: 600px) {",
+            "  .menu {",
+            "    display: none;",
+            "  }",
+            "}"
+        ],
+        explanation: "Внутри медиазапроса располагается правило для .menu. Сначала закрывается правило, затем медиазапрос."
+    },
+    {
+        id: 55,
+        topic: "js",
+        difficulty: "easy",
+        type: "order",
+        question: "Создай переменную со значением 3, удвой её и выведи результат.",
+        lines: [
+            "let x = 3;",
+            "x *= 2;",
+            "console.log(x);"
+        ],
+        explanation: "После умножения на 2 переменная x равна 6."
+    },
+    {
+        id: 56,
+        topic: "js",
+        difficulty: "medium",
+        type: "order",
+        question: "Собери цикл, который складывает числа от 1 до 3. Выведи сумму один раз после цикла.",
+        lines: [
+            "let sum = 0;",
+            "for (let i = 1; i <= 3; i++) {",
+            "  sum += i;",
+            "}",
+            "console.log(sum);"
+        ],
+        explanation: "Цикл прибавляет 1, 2 и 3. После цикла в консоль выводится 6."
+    },
+    {
+        id: 57,
+        topic: "js",
+        difficulty: "hard",
+        type: "order",
+        question: "Сначала объяви функцию makeAdder, которая возвращает функцию сложения. Затем создай addTwo и выведи 7.",
+        lines: [
+            "function makeAdder(n) {",
+            "  return x => x + n;",
+            "}",
+            "const addTwo = makeAdder(2);",
+            "console.log(addTwo(5));"
+        ],
+        explanation: "Возвращённая функция запоминает n. Вызов addTwo(5) прибавляет к 5 число 2."
+    },
+    {
+        id: 58,
+        topic: "cpp",
+        difficulty: "easy",
+        type: "order",
+        question: "Собери цикл, который выводит числа от 1 до 3 с пробелами.",
+        lines: [
+            "for (int i = 1; i <= 3; i++) {",
+            "    std::cout << i << \" \";",
+            "}"
+        ],
+        explanation: "Счётчик начинается с 1 и увеличивается после каждого вывода. При i = 4 цикл завершается."
+    },
+    {
+        id: 59,
+        topic: "cpp",
+        difficulty: "medium",
+        type: "order",
+        question: "Объяви массив, затем переменную для суммы. Сложи элементы в цикле и выведи итог один раз.",
+        lines: [
+            "int a[] = {2, 4, 6};",
+            "int sum = 0;",
+            "for (int x : a) {",
+            "    sum += x;",
+            "}",
+            "std::cout << sum;"
+        ],
+        explanation: "Цикл перебирает значения массива. После его завершения сумма равна 12."
+    },
+    {
+        id: 60,
+        topic: "cpp",
+        difficulty: "hard",
+        type: "order",
+        question: "Создай число 5, получи его адрес, увеличь число через указатель на 3 и выведи результат.",
+        lines: [
+            "int x = 5;",
+            "int* p = &x;",
+            "*p += 3;",
+            "std::cout << x;"
+        ],
+        explanation: "Указатель p хранит адрес x. Операция *p += 3 изменяет x, поэтому выводится 8."
     }
 ];
