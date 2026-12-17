@@ -77,6 +77,47 @@ inputTask.onsubmit = function (event) {
     nextButton.focus();
 };
 
+const multipleTask = document.getElementById("multipleTask");
+const multipleOptions = document.getElementById("multipleOptions");
+const checkMultiple = document.getElementById("checkMultiple");
+
+function showMultipleTask(item) {
+    multipleOptions.replaceChildren();
+    checkMultiple.disabled = true;
+    const boxes = [];
+
+    for (const answer of item.answers) {
+        const row = document.createElement("div");
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        boxes.push(box);
+        label.append(box, " " + answer);
+        row.append(label);
+        multipleOptions.append(row);
+    }
+
+    multipleOptions.onchange = function () {
+        checkMultiple.disabled = answered || !boxes.some(box => box.checked);
+    };
+
+    checkMultiple.onclick = function () {
+        if (answered || checkMultiple.disabled) return;
+
+        let isCorrect = true;
+        for (let i = 0; i < boxes.length; i++) {
+            const shouldBeChecked = item.correct.includes(i);
+            if (boxes[i].checked !== shouldBeChecked) isCorrect = false;
+            boxes[i].disabled = true;
+        }
+
+        checkMultiple.disabled = true;
+        checkAnswer(item, isCorrect);
+        nextButton.focus();
+    };
+    boxes[0].focus();
+}
+
 function showOrderTask(item) {
     // Перемешиваем копию, сохраняя исходный ответ в банке.
     const lines = item.lines.slice();
@@ -162,9 +203,15 @@ function showQuestion() {
 
     const isOrder = item.type === "order";
     const isInput = item.type === "input";
-    answers.hidden = isOrder || isInput;
+    const isMultiple = item.type === "multiple";
+    answers.hidden = isOrder || isInput || isMultiple;
+    multipleTask.hidden = !isMultiple;
     orderTask.hidden = !isOrder;
     inputTask.hidden = !isInput;
+    if (isMultiple) {
+        showMultipleTask(item);
+        return;
+    }
     if (isInput) {
         answerInput.value = "";
         answerInput.disabled = false;
@@ -242,6 +289,8 @@ function checkAnswer(item, isCorrect) {
         xp -= lost;
         if (item.type === "order") {
             message.textContent = "Неправильный порядок строк.";
+        } else if (item.type === "multiple") {
+            message.textContent = "Неправильно.";
         } else {
             const solution = item.type === "input" ? item.answer : item.answers[item.correct];
             message.textContent = "Неправильно. Правильный ответ: " + solution + ".";
@@ -262,6 +311,10 @@ function checkAnswer(item, isCorrect) {
         }
     }
 
+    if (item.type === "multiple") {
+        const solutions = item.correct.map(index => item.answers[index]);
+        message.textContent += " Правильные варианты: " + solutions.join(", ") + ".";
+    }
     if (item.explanation) {
         message.textContent += " " + item.explanation;
     }

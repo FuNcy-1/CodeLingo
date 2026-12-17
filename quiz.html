@@ -46,6 +46,12 @@
                 <button type="button" disabled></button>
             </div>
 
+            <fieldset id="multipleTask" hidden aria-describedby="question">
+                <legend>Выбери все правильные ответы</legend>
+                <div id="multipleOptions"></div>
+                <button type="button" id="checkMultiple" disabled>Проверить</button>
+            </fieldset>
+
             <form id="inputTask" hidden>
                 <label for="answerInput">Твой ответ</label>
                 <input id="answerInput" type="text" autocomplete="off" spellcheck="false" required>
