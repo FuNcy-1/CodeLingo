@@ -3,6 +3,7 @@ const questions = [
     // HTML
     {
         id: 1,
+        hint: "Вспомни первую букву английского слова paragraph.",
         topic: "html",
         difficulty: "easy",
         question: "Какой тег обозначает абзац?",
@@ -30,6 +31,7 @@ const questions = [
     },
     {
         id: 4,
+        hint: "Подумай, какой текст прочитает экранный диктор, если картинка недоступна.",
         topic: "html",
         difficulty: "medium",
         question: "Какой атрибут задаёт альтернативный текст изображения?",
@@ -57,6 +59,7 @@ const questions = [
     },
     {
         id: 7,
+        hint: "Нужен уникальный идентификатор конкретного элемента на странице.",
         topic: "html",
         difficulty: "hard",
         question: "С каким атрибутом поля ввода должно совпадать значение for у связанного с ним label?",
@@ -85,6 +88,7 @@ const questions = [
     // CSS
     {
         id: 10,
+        hint: "У текста и фона разные свойства. Ищи то, которое относится к самим буквам.",
         topic: "css",
         difficulty: "easy",
         question: "Какое свойство задаёт цвет текста?",
@@ -112,6 +116,7 @@ const questions = [
     },
     {
         id: 13,
+        hint: "Пробел в селекторе допускает любую глубину вложенности. Здесь нужен один уровень.",
         topic: "css",
         difficulty: "medium",
         question: "Как выбрать только прямых потомков li у элемента ul?",
@@ -139,6 +144,7 @@ const questions = [
     },
     {
         id: 16,
+        hint: "К ширине содержимого прибавь отступ и рамку с каждой стороны.",
         topic: "css",
         difficulty: "hard",
         question: "У блока width: 200px, padding: 10px и border: 2px solid. Какова ширина с рамками при box-sizing: content-box?",
@@ -167,6 +173,7 @@ const questions = [
     // JavaScript
     {
         id: 19,
+        hint: "Проверь два условия сразу — область видимости внутри блока и возможность повторного присваивания.",
         topic: "js",
         difficulty: "easy",
         question: "Какое ключевое слово объявляет переменную с блочной областью видимости, которой можно присвоить новое значение?",
@@ -194,6 +201,7 @@ const questions = [
     },
     {
         id: 22,
+        hint: "Строгое сравнение учитывает и значение, и тип каждого операнда.",
         topic: "js",
         difficulty: "medium",
         question: "Чему равно выражение 5 === \"5\"?",
@@ -221,6 +229,7 @@ const questions = [
     },
     {
         id: 25,
+        hint: "При присваивании массива другой переменной оба имени указывают на один объект.",
         topic: "js",
         difficulty: "hard",
         question: "Что выведет этот код? let a = [1]; let b = a; b.push(2); console.log(a.length);",
@@ -249,6 +258,7 @@ const questions = [
     // C++
     {
         id: 28,
+        hint: "Подумай, какой тип подходит для отрицательного числа без дробной части.",
         topic: "cpp",
         difficulty: "easy",
         question: "Какой тип из перечисленных хранит целые числа со знаком?",
@@ -276,6 +286,7 @@ const questions = [
     },
     {
         id: 31,
+        hint: "Сначала определи тип результата деления двух целых чисел.",
         topic: "cpp",
         difficulty: "medium",
         question: "Чему равно выражение 7 / 2, если оба операнда имеют тип int?",
@@ -303,6 +314,7 @@ const questions = [
     },
     {
         id: 34,
+        hint: "Знак & в объявлении y означает, что у одной переменной теперь два имени.",
         topic: "cpp",
         difficulty: "hard",
         question: "Что выведет этот код? int x = 5; int& y = x; y += 3; std::cout << x;",
@@ -332,6 +344,7 @@ const questions = [
     // Задания с фрагментами кода
     {
         id: 37,
+        hint: "Посмотри, какой текст находится между открывающим и закрывающим тегами a.",
         topic: "html",
         difficulty: "easy",
         question: "Какой текст станет ссылкой?",
@@ -342,6 +355,7 @@ const questions = [
     },
     {
         id: 38,
+        hint: "Атрибут start задаёт номер первого пункта. Дальше нумерация идёт по порядку.",
         topic: "html",
         difficulty: "medium",
         question: "Каким номером браузер по умолчанию отметит пункт «CSS»?",
@@ -352,6 +366,7 @@ const questions = [
     },
     {
         id: 39,
+        hint: "Сравни disabled и readonly. Ограничение редактирования и исключение из отправки — разные свойства.",
         topic: "html",
         difficulty: "hard",
         question: "Какие данные попадут в строку запроса после нажатия кнопки?",
@@ -362,6 +377,7 @@ const questions = [
     },
     {
         id: 40,
+        hint: "Определи, какая строка задаёт цвет букв, а какая отвечает за фон.",
         topic: "css",
         difficulty: "easy",
         question: "Какого цвета будет текст элемента с классом note?",
@@ -372,6 +388,7 @@ const questions = [
     },
     {
         id: 41,
+        hint: "При трёх значениях один отступ применяется к обеим боковым сторонам.",
         topic: "css",
         difficulty: "medium",
         question: "Каким будет левый внутренний отступ?",
@@ -382,6 +399,7 @@ const questions = [
     },
     {
         id: 42,
+        hint: "В указанную ширину уже входят обе рамки и оба внутренних отступа.",
         topic: "css",
         difficulty: "hard",
         question: "Какова ширина области содержимого блока без отступов и рамок?",
@@ -392,6 +410,7 @@ const questions = [
     },
     {
         id: 43,
+        hint: "Сначала обнови count по строке с +=, затем вычисли аргумент console.log.",
         topic: "js",
         difficulty: "easy",
         question: "Что выведет консоль?",
@@ -402,6 +421,7 @@ const questions = [
     },
     {
         id: 44,
+        hint: "Перед сложением проверь остаток от деления каждого числа на два.",
         topic: "js",
         difficulty: "medium",
         question: "Какое число выведет консоль?",
@@ -412,6 +432,7 @@ const questions = [
     },
     {
         id: 45,
+        hint: "Замыкание сохраняет n между вызовами. Учти вызов перед console.log.",
         topic: "js",
         difficulty: "hard",
         question: "Что выведет последний вызов?",
@@ -422,6 +443,7 @@ const questions = [
     },
     {
         id: 46,
+        hint: "Оператор *= записывает результат умножения обратно в переменную.",
         topic: "cpp",
         difficulty: "easy",
         question: "Что выведет этот фрагмент C++?",
@@ -432,6 +454,7 @@ const questions = [
     },
     {
         id: 47,
+        hint: "Выпиши все значения i с учётом шага цикла, затем сложи их.",
         topic: "cpp",
         difficulty: "medium",
         question: "Какое число выведет программа после цикла?",
@@ -442,6 +465,7 @@ const questions = [
     },
     {
         id: 48,
+        hint: "Сравни объявления x в циклах. В одном случае меняется копия, в другом — сам элемент.",
         topic: "cpp",
         difficulty: "hard",
         question: "Что выведет программа после двух циклов?",
@@ -454,6 +478,7 @@ const questions = [
     // В заданиях на сборку строки хранятся в правильном порядке.
     {
         id: 49,
+        hint: "Пункты должны находиться внутри общего контейнера списка.",
         topic: "html",
         difficulty: "easy",
         type: "order",
@@ -468,6 +493,7 @@ const questions = [
     },
     {
         id: 50,
+        hint: "Вложенные теги закрывают в порядке, обратном открытию.",
         topic: "html",
         difficulty: "medium",
         type: "order",
@@ -483,6 +509,7 @@ const questions = [
     },
     {
         id: 51,
+        hint: "Расположи ячейки внутри строки, а строку внутри таблицы.",
         topic: "html",
         difficulty: "hard",
         type: "order",
@@ -499,6 +526,7 @@ const questions = [
     },
     {
         id: 52,
+        hint: "Селектор стоит перед фигурными скобками, а свойство — внутри них.",
         topic: "css",
         difficulty: "easy",
         type: "order",
@@ -512,6 +540,7 @@ const questions = [
     },
     {
         id: 53,
+        hint: "В сокращённой записи из трёх значений среднее относится к обеим боковым сторонам.",
         topic: "css",
         difficulty: "medium",
         type: "order",
@@ -528,6 +557,7 @@ const questions = [
     },
     {
         id: 54,
+        hint: "Правило для класса нужно вложить в блок, который проверяет ширину экрана.",
         topic: "css",
         difficulty: "hard",
         type: "order",
@@ -543,6 +573,7 @@ const questions = [
     },
     {
         id: 55,
+        hint: "До изменения переменной ей нужно присвоить начальное значение.",
         topic: "js",
         difficulty: "easy",
         type: "order",
@@ -556,6 +587,7 @@ const questions = [
     },
     {
         id: 56,
+        hint: "Проверь, с какой стороны от закрывающей скобки цикла стоит вывод.",
         topic: "js",
         difficulty: "medium",
         type: "order",
@@ -571,6 +603,7 @@ const questions = [
     },
     {
         id: 57,
+        hint: "Сначала определи внешнюю функцию, затем используй возвращённую ею функцию.",
         topic: "js",
         difficulty: "hard",
         type: "order",
@@ -586,6 +619,7 @@ const questions = [
     },
     {
         id: 58,
+        hint: "Команда вывода должна выполняться при каждом проходе цикла.",
         topic: "cpp",
         difficulty: "easy",
         type: "order",
@@ -599,6 +633,7 @@ const questions = [
     },
     {
         id: 59,
+        hint: "Сумму нужно создать до первого сложения и вывести после последнего.",
         topic: "cpp",
         difficulty: "medium",
         type: "order",
@@ -615,6 +650,7 @@ const questions = [
     },
     {
         id: 60,
+        hint: "Прежде чем обращаться к числу через указатель, сохрани в нём адрес переменной.",
         topic: "cpp",
         difficulty: "hard",
         type: "order",
@@ -630,6 +666,7 @@ const questions = [
     // Задания с вводом ответа
     {
         id: 61,
+        hint: "Мысленно запиши пару тегов абзаца и сравни их начало.",
         topic: "html",
         difficulty: "easy",
         type: "input",
@@ -639,6 +676,7 @@ const questions = [
     },
     {
         id: 62,
+        hint: "Считай только элементы li. Внешний контейнер объединяет их в список.",
         topic: "html",
         difficulty: "medium",
         type: "input",
@@ -649,6 +687,7 @@ const questions = [
     },
     {
         id: 63,
+        hint: "Учитывай, сколько столбцов занимает каждая ячейка. При отсутствии colspan ячейка занимает один столбец.",
         topic: "html",
         difficulty: "hard",
         type: "input",
@@ -659,6 +698,7 @@ const questions = [
     },
     {
         id: 64,
+        hint: "Вспомни, как записывают селектор класса menu. Решётка используется для идентификатора.",
         topic: "css",
         difficulty: "easy",
         type: "input",
@@ -668,6 +708,7 @@ const questions = [
     },
     {
         id: 65,
+        hint: "Начни с верхней стороны и двигайся по часовой стрелке.",
         topic: "css",
         difficulty: "medium",
         type: "input",
@@ -678,6 +719,7 @@ const questions = [
     },
     {
         id: 66,
+        hint: "При content-box задана ширина содержимого. Учти отступы и рамки слева и справа.",
         topic: "css",
         difficulty: "hard",
         type: "input",
@@ -688,6 +730,7 @@ const questions = [
     },
     {
         id: 67,
+        hint: "Вспомни порядок выполнения арифметических действий.",
         topic: "js",
         difficulty: "easy",
         type: "input",
@@ -698,6 +741,7 @@ const questions = [
     },
     {
         id: 68,
+        hint: "Индексы массива начинаются с нуля. Сначала найди оба элемента.",
         topic: "js",
         difficulty: "medium",
         type: "input",
@@ -708,6 +752,7 @@ const questions = [
     },
     {
         id: 69,
+        hint: "Записывай новое значение x после каждого прохода и используй его на следующем шаге.",
         topic: "js",
         difficulty: "hard",
         type: "input",
@@ -718,6 +763,7 @@ const questions = [
     },
     {
         id: 70,
+        hint: "Найди наибольшее кратное пяти, которое не превышает 17. Сколько осталось?",
         topic: "cpp",
         difficulty: "easy",
         type: "input",
@@ -728,6 +774,7 @@ const questions = [
     },
     {
         id: 71,
+        hint: "Проверь типы обоих операндов. При целочисленном делении дробная часть отбрасывается.",
         topic: "cpp",
         difficulty: "medium",
         type: "input",
@@ -738,6 +785,7 @@ const questions = [
     },
     {
         id: 72,
+        hint: "Ссылка и исходная переменная обозначают одну область памяти. Учти это при сложении.",
         topic: "cpp",
         difficulty: "hard",
         type: "input",
@@ -749,6 +797,7 @@ const questions = [
     // В заданиях multiple correct содержит индексы всех верных вариантов.
     {
         id: 73,
+        hint: "Вспомни, как в HTML обозначают уровни заголовков от первого до шестого.",
         topic: "html",
         difficulty: "easy",
         type: "multiple",
@@ -759,6 +808,7 @@ const questions = [
     },
     {
         id: 74,
+        hint: "Отличай контейнеры списков от тегов отдельных пунктов. Список описаний тоже считается.",
         topic: "html",
         difficulty: "medium",
         type: "multiple",
@@ -769,6 +819,7 @@ const questions = [
     },
     {
         id: 75,
+        hint: "Подумай, какие элементы по правилам HTML вообще не могут содержать вложенный текст.",
         topic: "html",
         difficulty: "hard",
         type: "multiple",
@@ -779,6 +830,7 @@ const questions = [
     },
     {
         id: 76,
+        hint: "Раздели свойства на две группы — управление цветом и управление расстояниями.",
         topic: "css",
         difficulty: "easy",
         type: "multiple",
@@ -789,6 +841,7 @@ const questions = [
     },
     {
         id: 77,
+        hint: "Flex-контейнер может быть как блочным, так и строчным.",
         topic: "css",
         difficulty: "medium",
         type: "multiple",
@@ -799,6 +852,7 @@ const questions = [
     },
     {
         id: 78,
+        hint: "Сравни вес класса, атрибута и псевдокласса. У :where() особое правило.",
         topic: "css",
         difficulty: "hard",
         type: "multiple",
@@ -809,6 +863,7 @@ const questions = [
     },
     {
         id: 79,
+        hint: "Учитывай и старый синтаксис JavaScript, и объявления с блочной областью видимости.",
         topic: "js",
         difficulty: "easy",
         type: "multiple",
@@ -819,6 +874,7 @@ const questions = [
     },
     {
         id: 80,
+        hint: "Представь массив после вызова каждого метода. Проверь, изменилась ли его длина.",
         topic: "js",
         difficulty: "medium",
         type: "multiple",
@@ -829,6 +885,7 @@ const questions = [
     },
     {
         id: 81,
+        hint: "Разбери отдельно сравнение нулей с разными знаками и проверку NaN специальной функцией.",
         topic: "js",
         difficulty: "hard",
         type: "multiple",
@@ -839,6 +896,7 @@ const questions = [
     },
     {
         id: 82,
+        hint: "Отдели типы самого языка от типов, объявленных в стандартной библиотеке.",
         topic: "cpp",
         difficulty: "easy",
         type: "multiple",
@@ -849,6 +907,7 @@ const questions = [
     },
     {
         id: 83,
+        hint: "Проверь, записывает ли каждое выражение результат обратно в x.",
         topic: "cpp",
         difficulty: "medium",
         type: "multiple",
@@ -859,6 +918,7 @@ const questions = [
     },
     {
         id: 84,
+        hint: "Проверь, даёт ли объявление доступ к исходной переменной и разрешена ли запись через этот доступ.",
         topic: "cpp",
         difficulty: "hard",
         type: "multiple",
