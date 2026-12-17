@@ -13,6 +13,24 @@
     </header>
 
     <main>
+        <section id="reviewPanel" hidden>
+            <h2>Работа над ошибками</h2>
+            <p>Исправленные вопросы исчезают из списка. XP и рекорды сохраняются без изменений.</p>
+            <form action="quiz.html" method="get">
+                <input type="hidden" name="mode" value="mistakes">
+                <label for="reviewTopic">Тема</label>
+                <select id="reviewTopic" name="topic">
+                    <option value="">Все темы</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="js">JavaScript</option>
+                    <option value="cpp">C++</option>
+                </select>
+                <button type="submit">Применить</button>
+            </form>
+            <p id="reviewStatus" role="status"></p>
+        </section>
+
         <section id="quiz">
             <p id="questionNumber"></p>
             <progress id="quizProgress" value="0" aria-label="Количество ответов"></progress>
@@ -49,12 +67,13 @@
         </section>
 
         <section id="result" hidden>
-            <h2>Тест завершён!</h2>
+            <h2 id="resultTitle">Тест завершён!</h2>
             <p id="finalScore"></p>
             <p id="correctCount"></p>
             <p id="wrongCount"></p>
             <p id="saveMessage" role="status"></p>
             <button type="button" id="restartButton">Пройти ещё раз</button>
+            <a class="button" id="reviewLink" href="quiz.html?mode=mistakes">Повторить ошибки</a>
         </section>
     </main>
 
