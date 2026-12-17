@@ -1,80 +1,41 @@
-
-// Выбор темы и сложности
-let selectedTopic = null;
-let selectedDifficulty = null;
-
-const topicButtons = document.querySelectorAll(".topic-btn");
-const difficultyButtons = document.querySelectorAll(".diff-btn");
 const startButton = document.getElementById("start-btn");
+const repeatButton = document.getElementById("repeat-btn");
+const selection = {};
 
-// Проверяем, выбраны ли оба параметра
-function updateStartButton() {
-    startButton.disabled = !(selectedTopic && selectedDifficulty);
+function setupChoice(selector, key) {
+    const buttons = document.querySelectorAll(selector);
+
+    for (const button of buttons) {
+        button.addEventListener("click", function () {
+            for (const item of buttons) {
+                item.classList.toggle("selected", item === button);
+            }
+            selection[key] = button.dataset[key];
+            startButton.disabled = !(selection.topic && selection.difficulty);
+        });
+    }
 }
 
-// Выбор темы
-topicButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-        topicButtons.forEach(function (item) {
-            item.classList.remove("selected");
-        });
+setupChoice(".topic-btn", "topic");
+setupChoice(".diff-btn", "difficulty");
 
-        button.classList.add("selected");
-        selectedTopic = button.dataset.topic;
+function startQuiz({ topic, difficulty }) {
+    window.location.href = "quiz.html?" + new URLSearchParams({ topic, difficulty });
+}
 
-        updateStartButton();
-    });
-});
-
-// Выбор сложности
-difficultyButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-        difficultyButtons.forEach(function (item) {
-            item.classList.remove("selected");
-        });
-
-        button.classList.add("selected");
-        selectedDifficulty = button.dataset.difficulty;
-
-        updateStartButton();
-    });
-});
-
-// Запуск викторины
 startButton.addEventListener("click", function () {
-    if (!selectedTopic || !selectedDifficulty) {
-        return;
-    }
-
-    const params = new URLSearchParams({
-        topic: selectedTopic,
-        difficulty: selectedDifficulty
-    });
-
-    window.location.href = "quiz.html?" + params.toString();
+    startQuiz(selection);
 });
-
-// Начальное состояние кнопки
-updateStartButton();
 
 document.getElementById("profile-btn").addEventListener("click", function () {
     window.location.href = "profile.html";
 });
 
-// быстрый повтор
-
-var repeatButton = document.getElementById("repeat-btn");
-var lastAttempt = getLastAttempt();
-
+const lastAttempt = getLastAttempt();
 if (lastAttempt) {
     repeatButton.textContent = "Снова пройти " + lastAttempt.topic.toUpperCase() + " · " + lastAttempt.difficulty;
-    repeatButton.style.display = "inline-block";
-
+    repeatButton.hidden = false;
     repeatButton.addEventListener("click", function () {
-        var params = new URLSearchParams({
-            topic: lastAttempt.topic,
-            difficulty: lastAttempt.difficulty
-        });
-        window.location.href = "quiz.html?" + params.toString();
+        startQuiz(lastAttempt);
     });
 }
