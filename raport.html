@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчет по проекту — CodeLingo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_raport.css">
+</head>
+<body>
+    <div class="report-container">
+        <div class="report-header">
+            <h1>CodeLingo</h1>
+            <p class="subtitle">Отчет по лабораторной работе №8</p>
+            <p class="subtitle">Технологии разработки ПО. Командная работа над проектом</p>
+        </div>
+
+        <div class="report-section">
+            <h2>Основная информация</h2>
+            <table class="info-table">
+                <tr>
+                    <th>Название проекта</th>
+                    <td><strong>CodeLingo</strong></td>
+                </tr>
+                <tr>
+                    <th>Цель проекта</th>
+                    <td>Создание интерактивного веб-приложения для изучения программирования в игровой форме. Пользователь может проверять знания по HTML, CSS, JavaScript и C++, проходить тесты различной сложности, получать очки и отслеживать прогресс.</td>
+                </tr>
+                <tr>
+                    <th>Дата начала работ</th>
+                    <td>15 декабря 2026</td>
+                </tr>
+                <tr>
+                    <th>Дата завершения</th>
+                    <td>18 декабря 2026</td>
+                </tr>
+                <tr>
+                    <th>Методология</th>
+                    <td>Agile/Scrum</td>
+                </tr>
+                <tr>
+                    <th>Спринт</th>
+                    <td>Release1</td>
+                </tr>
+                <tr>
+                    <th>Технологии</th>
+                    <td>HTML5, CSS3, JavaScript (ES6), localStorage, GitHub, Git</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="report-section">
+            <h2>Команда проекта</h2>
+            
+            <div class="team-member">
+                <h4>Касянюк Андрей (FuNcy-1)</h4>
+                <p class="role">Scrum Master + Fullstack Developer</p>
+                <p><strong>Модули:</strong> Главная страница, система хранения данных (localStorage), профиль пользователя, история прохождений, недельная цель, быстрый повтор</p>
+                <p><strong>Обязанности:</strong> Координация команды, организация работы через GitHub Issues, интеграция модулей, создание отчета</p>
+            </div>
+
+            <div class="team-member">
+                <h4>Снегирёв Илья (illiawx)</h4>
+                <p class="role">Fullstack Developer</p>
+                <p><strong>Модули:</strong> Викторина (quiz.html, quiz.js), банк вопросов (questions.js), работа над ошибками, система достижений</p>
+                <p><strong>Обязанности:</strong> Разработка игровой логики, создание 84 вопросов по 4 темам, реализация проверки ответов и начисления XP</p>
+            </div>
+
+            <div class="team-member">
+                <h4>Мирончук Марьяна (mrchnkaa)</h4>
+                <p class="role">Frontend Developer</p>
+                <p><strong>Модули:</strong> Дизайн и стилизация (style.css), адаптивная верстка, визуальное оформление всех страниц</p>
+                <p><strong>Обязанности:</strong> Создание единого стиля в духе Duolingo, анимации, адаптив под мобильные устройства</p>
+            </div>
+
+            <div class="team-member">
+                <h4>Шамрила Татьяна (kofewarkaa), Дмитриева Дарья (dashadm63)</h4>
+                <p class="role">Documentation + QA</p>
+                <p><strong>Модули:</strong> План тестирования, тест-кейсы, блок-схемы алгоритмов, негативное тестирование, документация проекта (requirements.md, backlog.md, user-stories.md), позитивное тестирование</p>
+                <p><strong>Обязанности:</strong> Составление ТЗ, product backlog, пользовательских историй, диаграмм вариантов использования. Разработка тест-кейсов, проведение интеграционного тестирования, руководство пользователя</p>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <h2>Статистика проекта</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="number">84</span>
+                    <div class="label">Вопросов в банке</div>
+                </div>
+                <div class="stat-card">
+                    <span class="number">4</span>
+                    <div class="label">Темы</div>
+                </div>
+                <div class="stat-card">
+                    <span class="number">3</span>
+                    <div class="label">Уровня сложности</div>
+                </div>
+                <div class="stat-card">
+                    <span class="number">7</span>
+                    <div class="label">Достижений</div>
+                </div>
+                <div class="stat-card">
+                    <span class="number">5</span>
+                    <div class="label">Членов команды</div>
+                </div>
+                <div class="stat-card">
+                    <span class="number">3</span>
+                    <div class="label">Дня разработки</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <h2>Модули проекта</h2>
+            <ul class="module-list">
+                <li><strong>Главная страница (index.html)</strong> — выбор темы и сложности, кнопка быстрого повтора, переход к профилю</li>
+                <li><strong>Викторина (quiz.html)</strong> — прохождение теста, проверка ответов, начисление XP, работа над ошибками</li>
+                <li><strong>Профиль (profile.html)</strong> — статистика пользователя, прогресс по темам, достижения, недельная цель, история прохождений</li>
+                <li><strong>Хранение данных (storage.js)</strong> — localStorage для сохранения прогресса, достижений, истории</li>
+                <li><strong>Банк вопросов (questions.js)</strong> — 84 вопроса по HTML, CSS, JavaScript, C++</li>
+                <li><strong>Стили (style.css)</strong> — единый дизайн в стиле Duolingo, адаптивная верстка</li>
+            </ul>
+        </div>
+
+        <div class="report-section">
+            <h2>Документация</h2>
+            <div class="docs-links">
+                <a href="https://github.com/FuNcy-1/CodeLingo/wiki" target="_blank">Wiki проекта</a>
+                <a href="https://github.com/FuNcy-1/CodeLingo/issues" target="_blank">Issues и задачи</a>
+                <a href="https://github.com/FuNcy-1/CodeLingo/pulls" target="_blank">Pull Requests</a>
+                <a href="https://github.com/FuNcy-1/CodeLingo" target="_blank">Репозиторий</a>
+            </div>
+            
+            <h3>Реализованные функции:</h3>
+            <ul class="module-list">
+                <li>Выбор темы (HTML, CSS, JavaScript, C++)</li>
+                <li>Выбор сложности (Лёгкий, Средний, Сложный)</li>
+                <li>Система начисления XP (+10/+20/+30 за правильный ответ)</li>
+                <li>Сохранение прогресса в localStorage</li>
+                <li>Профиль пользователя со статистикой</li>
+                <li>Система достижений (7 ачивок)</li>
+                <li>История прохождений (10 последних попыток)</li>
+                <li>Недельная цель (3/5/10 викторин)</li>
+                <li>Быстрый повтор последней темы</li>
+                <li>Работа над ошибками (режим mistakes)</li>
+                <li>Адаптивный дизайн</li>
+            </ul>
+        </div>
+
+        <div class="conclusion">
+            <h3>Вывод</h3>
+            <p>В ходе выполнения лабораторной работы была изучена методология Agile/Scrum и применена на практике при разработке веб-приложения CodeLingo.</p>
+            <p><strong>Достигнутые результаты:</strong></p>
+            <ul>
+                <li>Создана команда из 5 человек с четким распределением ролей</li>
+                <li>Организована совместная работа через GitHub (Issues, Pull Requests, ветки)</li>
+                <li>Разработан полнофункциональный веб-тренажёр с системой геймификации</li>
+                <li>Реализовано сохранение прогресса без серверной части (localStorage)</li>
+                <li>Проведено тестирование и исправление ошибок</li>
+                <li>Подготовлена документация проекта</li>
+            </ul>
+            <p><strong>Решение о продолжении:</strong> Работа над проектом завершена в рамках лабораторной работы. Все функциональные требования Release1 выполнены. Проект может быть расширен добавлением новых тем, вопросов и функций (таблица лидеров, ежедневные задания, уведомления).</p>
+        </div>
+
+        <a href="index.html" class="back-link">← Вернуться на главную</a>
+    </div>
+</body>
+</html>

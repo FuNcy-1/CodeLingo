@@ -10,8 +10,6 @@
     <link href="style.css" rel="stylesheet">
 </head>
 <body>
- 
-    <!-- Правый верхний блок -->
     <div class="profile-corner">
         <button class="profile-btn" id="profile-btn">
             <span class="profile-label">Профиль</span>
@@ -23,7 +21,7 @@
 
     <!-- сова -->
     <div class="mascot-float" aria-hidden="true">
-          <div class="mascot-speech">
+        <div class="mascot-speech">
             Привет! Я <span class="highlight">CodeLingo</span> 🦉<br>
             Выбери тему и сложность — <span class="highlight">начнём учиться!</span>
         </div>
@@ -37,12 +35,14 @@
                 <path d="M128 22 L138 2 L112 16 Z" fill="#58cc02"/>
                 <path d="M75 24 L68 10 L88 18 Z" fill="#46a302"/>
                 <path d="M125 24 L132 10 L112 18 Z" fill="#46a302"/>
-                <circle cx="84" cy="48" r="14" fill="white"/>
-                <circle cx="116" cy="48" r="14" fill="white"/>
-                <circle cx="84" cy="48" r="8" fill="#1a2a1a"/>
-                <circle cx="116" cy="48" r="8" fill="#1a2a1a"/>
-                <circle cx="87" cy="45" r="3" fill="white"/>
-                <circle cx="119" cy="45" r="3" fill="white"/>
+                <g class="mascot-eyes">
+                    <circle cx="84" cy="48" r="14" fill="white"/>
+                    <circle cx="116" cy="48" r="14" fill="white"/>
+                    <circle cx="84" cy="48" r="8" fill="#1a2a1a"/>
+                    <circle cx="116" cy="48" r="8" fill="#1a2a1a"/>
+                    <circle cx="87" cy="45" r="3" fill="white"/>
+                    <circle cx="119" cy="45" r="3" fill="white"/>
+                </g>
                 <path d="M96 58 L100 70 L104 58 Z" fill="#ffc800"/>
                 <path d="M97 58 L100 66 L103 58 Z" fill="#e6b000"/>
                 <ellipse cx="100" cy="118" rx="36" ry="30" fill="#eef9e7"/>
@@ -59,7 +59,6 @@
         </div>
     </div>
 
-    <!-- main -->
     <div id="app">
         <h1>CodeLingo</h1>
         <p class="subtitle">Тренажёр HTML, CSS, JS и C++</p>
@@ -85,7 +84,7 @@
 
         <div class="btn-row main-actions">
             <button id="start-btn" disabled>Начать тест</button>
-            <button id="repeat-btn" class="repeat-btn" style="display:none;">Снова пройти</button>
+            <button id="repeat-btn" class="repeat-btn" hidden>Снова пройти</button>
         </div>
     </div>
 

@@ -13,7 +13,6 @@ let fixedCount = 0;
 // Список на время тренировки фиксирован, чтобы удаление ошибки не пропускало следующий вопрос.
 function savedQuestions() {
     const ids = getMistakes();
-    if (!Array.isArray(ids)) throw new Error("Повреждён список ошибок");
     return questions.filter(item => ids.includes(item.id));
 }
 
@@ -146,7 +145,6 @@ function showOrderTask(item) {
     for (const line of lines) {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "code-line";
         const code = document.createElement("code");
         code.textContent = line;
         button.append(code);
@@ -193,15 +191,14 @@ function showHint(hint) {
 }
 
 function showQuestion() {
-    const index = currentIndex;
-    const item = testQuestions[index];
+    const item = testQuestions[currentIndex];
     answered = false;
     nextButton.disabled = true;
-    nextButton.textContent = index === testQuestions.length - 1
+    nextButton.textContent = currentIndex === testQuestions.length - 1
         ? "Показать результат" : "Следующий вопрос";
     message.textContent = "";
     score.textContent = "XP: " + xp;
-    questionNumber.textContent = "Вопрос " + (index + 1) + " из " + testQuestions.length;
+    questionNumber.textContent = "Вопрос " + (currentIndex + 1) + " из " + testQuestions.length;
     if (isReview) questionNumber.textContent += " · " + topicNames[item.topic];
     question.textContent = item.question;
     showHint(item.hint);
@@ -255,23 +252,11 @@ function fixMistake(id) {
         message.textContent = "Правильно! Ошибка исправлена.";
     } catch (error) {
         message.textContent = "Ответ верный, но удалить ошибку не удалось. Попробуй ещё раз позже.";
-        return;
-    }
-
-    // Поддержка достижения за пять разных исправленных вопросов (#32).
-    if (typeof saveFixedMistake === "function") {
-        try {
-            saveFixedMistake(id);
-        } catch (error) {
-            message.textContent += " Не удалось сохранить достижение.";
-        }
     }
 }
 
 function checkAnswer(item, isCorrect) {
-    if (answered) {
-        return;
-    }
+    if (answered) return;
     answered = true;
     showHint("");
 
@@ -282,15 +267,6 @@ function checkAnswer(item, isCorrect) {
         } else {
             xp += reward;
             message.textContent = "Правильно! +" + reward + " XP.";
-        }
-        // Функцию достижения подключает участник №1 в storage.js (#32).
-        if (item.type === "order" && typeof saveCodeBuilder === "function") {
-            try {
-                saveCodeBuilder();
-            } catch (error) {
-                message.textContent += " Не удалось сохранить достижение.";
-                console.error(error);
-            }
         }
     } else {
         wrong++;
@@ -334,9 +310,7 @@ function checkAnswer(item, isCorrect) {
 }
 
 function nextQuestion() {
-    if (!answered) {
-        return;
-    }
+    if (!answered) return;
 
     // Повторный клик не должен пропустить вопрос или повторно сохранить результат.
     answered = false;
@@ -390,9 +364,9 @@ function showResult() {
 }
 
 function startQuiz() {
+    result.hidden = true;
     if (isReview) {
         fixedCount = 0;
-        result.hidden = true;
         quiz.hidden = true;
         reviewStatus.textContent = "";
         try {
@@ -416,7 +390,6 @@ function startQuiz() {
     wrong = 0;
     progress.max = testQuestions.length;
     progress.value = 0;
-    result.hidden = true;
     quiz.hidden = false;
     saveMessage.textContent = "";
     showQuestion();
