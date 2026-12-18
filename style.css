@@ -1,5 +1,4 @@
-/* ========== D U O L I N G O   S T Y L E   (единый style.css) ========== */
-/* Классы .selected и .hidden сохранены — логика app.js и quiz.js работает */
+
 
 * {
     box-sizing: border-box;
@@ -20,9 +19,7 @@ body {
     text-align: center;
 }
 
-/* ================== ГЛАВНАЯ ================== */
-
-/* ----- Угловой блок профиля ----- */
+/* Угловой блок профиля */
 .profile-corner {
     position: fixed;
     top: 24px;
@@ -83,7 +80,7 @@ body {
     display: block;
 }
 
-/* ----- Сова-помощник: на десктопе слева внизу ----- */
+/* Сова */
 .mascot-float {
     position: fixed;
     left: 40px;
@@ -169,7 +166,7 @@ body {
     100% { transform: translateY(0px) rotate(0deg); }
 }
 
-/* ----- Основной контейнер главной ----- */
+/* главное */
 #app {
     max-width: 720px;
     width: 100%;
@@ -342,7 +339,7 @@ button.selected:active {
     display: none !important;
 }
 
-/* ================== СТРАНИЦА ВИКТОРИНЫ ================== */
+/* СТРАНИЦА ВИКТОРИНЫ */
 
 .quiz-page {
     display: flex;
@@ -910,7 +907,7 @@ button.selected:active {
     box-shadow: 0 2px 0 #a0c298;
 }
 
-/* ================== ПОДСКАЗКА / МНОЖЕСТВЕННЫЙ ВЫБОР / ВВОД ================== */
+/*  ПОДСКАЗКА / МНОЖЕСТВЕННЫЙ ВЫБОР / ВВОД */
 
 #hintBlock {
     background: #fff9e5;
@@ -1141,7 +1138,7 @@ button.selected:active {
     transform: none;
 }
 
-/* ================== СТРАНИЦА ПРОФИЛЯ ================== */
+/* СТРАНИЦА ПРОФИЛЯ */
 
 body.profile-page {
     display: flex;
@@ -1563,9 +1560,9 @@ body.profile-page {
     box-shadow: 0 2px 0 #c99800, 0 5px 10px rgba(255, 200, 0, 0.2);
 }
 
-/* ================== АДАПТИВ ================== */
+/*  АДАПТИВ */
 
-/* Планшеты и небольшие экраны — только здесь меняется раскладка */
+/* меняется раскладка */
 @media (max-width: 900px) {
     body {
         align-items: center;
@@ -1573,7 +1570,7 @@ body.profile-page {
         padding: 1rem 0.75rem;
     }
 
-    /* Профиль — слева сверху */
+    /* Профиль  */
     .profile-corner {
         position: fixed;
         top: 14px;
@@ -1588,7 +1585,7 @@ body.profile-page {
         z-index: 100;
     }
 
-    /* Сова — сверху над основным блоком */
+    /* Сова */
     .mascot-float {
         position: static;
         animation: none;
@@ -1615,7 +1612,7 @@ body.profile-page {
         padding: 10px 14px;
     }
 
-    /* Хвостик облака снова снизу — указывает на сову */
+    /* Хвостик облака  */
     .mascot-speech::before {
         left: 50%;
         top: auto;
@@ -1636,7 +1633,7 @@ body.profile-page {
         border-left: 8px solid transparent;
     }
 
-    /* Основной блок — по центру, без сдвига */
+    /* Основной блок*/
     #app {
         margin-left: auto;
         margin-right: auto;
@@ -1677,7 +1674,7 @@ body.profile-page {
         font-size: 15px;
     }
 
-    /* Профиль — слева сверху */
+    /* Профиль  */
     .profile-corner {
         position: fixed;
         top: 10px;
@@ -1704,7 +1701,7 @@ body.profile-page {
         border-width: 2px;
     }
 
-    /* Сова — сверху над основным блоком, по центру */
+    /* Сова*/
     .mascot-float {
         flex-direction: column;
         align-items: center;
@@ -1727,7 +1724,7 @@ body.profile-page {
         max-width: 280px;
     }
 
-    /* Основной блок — на всю ширину экрана */
+    /* Основной блок */
     #app {
         margin: 0 auto;
         width: 100%;
@@ -2057,7 +2054,7 @@ body.profile-page {
     }
 }
 
-/* ================== АНИМАЦИИ ДЛЯ СОВЫ ================== */
+/* АНИМАЦИИ ДЛЯ СОВЫ */
 
 @keyframes wingFlap {
     0%, 100% { transform: rotate(0deg); }
@@ -2107,7 +2104,7 @@ body.profile-page {
     }
 }
 
-/* ================== МЕЛКИЕ АНИМАЦИИ ================== */
+/*МЕЛКИЕ АНИМАЦИИ */
 
 @keyframes subtlePop {
     0% { transform: scale(1); }
@@ -2126,7 +2123,7 @@ body.profile-page {
     transform: rotate(-5deg);
 }
 
-/* Очень маленькие экраны (320–360px) */
+/* Очень маленькие экраны */
 @media (max-width: 360px) {
     h1 {
         font-size: 1.7rem;
@@ -2167,7 +2164,7 @@ body.profile-page {
         border-radius: 12px;
     }
 
-    /* Кнопка «Сохранить» рядом/под — компактнее */
+    /* Кнопка «Сохранить»  компактнее */
     .profile-name-row button {
         padding: 8px 12px;
         font-size: 0.85rem;
@@ -2176,7 +2173,6 @@ body.profile-page {
         max-width: 120px;
     }
 
-    /* Сам блок с именем — меньше отступы */
     .profile-name-block {
         padding: 0.8rem 0.9rem;
         border-radius: 18px;
