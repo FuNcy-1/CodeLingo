@@ -27,7 +27,8 @@ body {
     text-align: center;
 }
 
-/* Угловой блок профиля */
+/* Главная страница */
+
 .profile-corner {
     position: fixed;
     top: 24px;
@@ -87,6 +88,7 @@ body {
 }
 
 /* Сова */
+
 .mascot-float {
     position: fixed;
     left: 40px;
@@ -162,8 +164,8 @@ body {
 
 /* Общие стили страниц */
 
-/* главное */
-#app {
+#app,
+.quiz-page main {
     max-width: 720px;
     width: 100%;
     background: #fff;
@@ -403,7 +405,7 @@ button.selected:active,
     display: none !important;
 }
 
-/* СТРАНИЦА ВИКТОРИНЫ */
+/* Викторина */
 
 .quiz-page {
     flex-direction: column;
@@ -898,7 +900,7 @@ button.selected:active,
     box-shadow: 0 2px 0 #a0c298;
 }
 
-/*  ПОДСКАЗКА / МНОЖЕСТВЕННЫЙ ВЫБОР / ВВОД */
+/* Подсказки и дополнительные типы заданий */
 
 #hintBlock {
     background: #fff9e5;
@@ -1085,26 +1087,7 @@ button.selected:active,
     min-width: 140px;
 }
 
-#checkInput:hover:not(:disabled) {
-    background: #6ee02e;
-    transform: scale(1.02);
-}
-
-#checkInput:active:not(:disabled) {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #2e7d00;
-}
-
-#checkInput:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    background: #a0b89c;
-    border-color: #7f9a7a;
-    box-shadow: 0 4px 0 #7f8c7f;
-    transform: none;
-}
-
-/* СТРАНИЦА ПРОФИЛЯ */
+/* Профиль */
 
 body.profile-page {
     align-items: flex-start;
@@ -1409,15 +1392,22 @@ body.profile-page {
     50% { transform: scale(1.04); }
 }
 
-/*  АДАПТИВ */
+@media (prefers-reduced-motion: reduce) {
+    .mascot-float,
+    .mascot-speech,
+    .mascot-eyes,
+    button.selected {
+        animation: none;
+    }
+}
 
-/* меняется раскладка */
+/* Планшеты и телефоны */
+
 @media (max-width: 900px) {
     body {
         padding: 1rem 0.75rem;
     }
 
-    /* Профиль  */
     .profile-corner {
         top: 14px;
         left: 14px;
@@ -1425,7 +1415,6 @@ body.profile-page {
         display: flex;
     }
 
-    /* Сова */
     .mascot-float {
         position: static;
         justify-content: center;
@@ -1448,29 +1437,8 @@ body.profile-page {
         padding: 10px 14px;
     }
 
-    /* Хвостик облака  */
-    .mascot-speech::before {
-        left: 50%;
-        top: auto;
-        bottom: -14px;
-        transform: translateX(-50%);
-        border-top: 14px solid #b8d9b0;
-        border-right: none;
-        border-left: 10px solid transparent;
-    }
-
-    .mascot-speech::after {
-        left: 50%;
-        top: auto;
-        bottom: -10px;
-        transform: translateX(-50%);
-        border-top: 12px solid #ffffff;
-        border-right: none;
-        border-left: 8px solid transparent;
-    }
-
-    /* Основной блок*/
-    #app {
+    #app,
+    .quiz-page main {
         margin-left: auto;
         margin-right: auto;
         padding: 1.5rem 1.25rem;
@@ -1498,7 +1466,6 @@ body.profile-page {
         font-size: 15px;
     }
 
-    /* Профиль  */
     .profile-corner {
         top: 10px;
         left: 10px;
@@ -1519,7 +1486,6 @@ body.profile-page {
         height: 30px;
     }
 
-    /* Сова*/
     .mascot-float {
         gap: 8px;
         max-width: 100%;
@@ -1538,16 +1504,7 @@ body.profile-page {
         max-width: 280px;
     }
 
-    /* Основной блок */
-    #app {
-        margin: 0 auto;
-        width: 100%;
-        max-width: 100%;
-        padding: 1.1rem 0.9rem 1.3rem;
-        border-radius: 22px;
-        box-shadow: 0 8px 0 0 #b8d9b0, 0 14px 24px -12px rgba(0, 0, 0, 0.18);
-    }
-
+    #app,
     .quiz-page main {
         margin: 0 auto;
         max-width: 100%;
@@ -1861,35 +1818,6 @@ body.profile-page {
         font-size: 0.95rem;
         padding: 12px 16px;
     }
-}
-
-/* АНИМАЦИИ ДЛЯ СОВЫ */
-
-@keyframes wingFlap {
-    0%, 100% { transform: rotate(0deg); }
-    50%      { transform: rotate(6deg); }
-}
-
-@keyframes owlBlink {
-    0%, 92%, 100% { transform: scaleY(1); }
-    95%           { transform: scaleY(0.1); }
-}
-
-@keyframes speechPop {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.03); }
-}
-
-@media (min-width: 901px) {
-    .mascot-float {
-        animation: floatOwl 4s ease-in-out infinite;
-    }
-
-    .mascot-avatar svg ellipse:nth-of-type(7),
-    .mascot-avatar svg ellipse:nth-of-type(8) {
-        transform-origin: center;
-        animation: wingFlap 2.5s ease-in-out infinite;
-    }
 
     #stats-block p,
     #topics-block p,
@@ -1901,26 +1829,6 @@ body.profile-page {
     }
 }
 
-/*МЕЛКИЕ АНИМАЦИИ */
-
-@keyframes subtlePop {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.04); }
-    100% { transform: scale(1); }
-}
-
-#app::before {
-    content: "🐍";
-    position: relative;
-    display: block;
-    font-size: 1.8rem;
-    line-height: 1;
-    margin-bottom: -0.5rem;
-    opacity: 0.7;
-    transform: rotate(-5deg);
-}
-
-/* Очень маленькие экраны */
 @media (max-width: 360px) {
     h1 {
         font-size: 1.7rem;
@@ -1948,35 +1856,5 @@ body.profile-page {
     #lineOptions button,
     #answers button {
         font-size: 0.78rem;
-    }
-}
-@media (max-width: 600px) {
-    /* Меньше поле ввода имени в профиле */
-    .profile-name-row input {
-        flex: 0 1 auto;
-        width: 100%;
-        max-width: 180px;
-        padding: 8px 10px;
-        font-size: 0.85rem;
-        border-radius: 12px;
-    }
-
-    /* Кнопка «Сохранить»  компактнее */
-    .profile-name-row button {
-        padding: 8px 12px;
-        font-size: 0.85rem;
-        border-radius: 12px;
-        width: auto;
-        max-width: 120px;
-    }
-
-    .profile-name-block {
-        padding: 0.8rem 0.9rem;
-        border-radius: 18px;
-    }
-
-    .profile-name-block label {
-        font-size: 0.78rem;
-        margin-bottom: 0.4rem;
     }
 }
