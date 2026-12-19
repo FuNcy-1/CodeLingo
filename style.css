@@ -1,4 +1,12 @@
-
+:root {
+    --green: #58cc02;
+    --green-hover: #6ee02e;
+    --green-border: #46a302;
+    --green-shadow: #2e7d00;
+    --text: #2c3e2f;
+    --heading: #3c4d3a;
+    --code-font: 'Fira Code', 'Consolas', 'Courier New', monospace;
+}
 
 * {
     box-sizing: border-box;
