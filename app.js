@@ -13,7 +13,7 @@ function setupChoice(selector, key) {
             selection[key] = button.dataset[key];
             startButton.disabled = !(selection.topic && selection.difficulty);
         });
-    }
+    } 
 }
 
 setupChoice(".topic-btn", "topic");
